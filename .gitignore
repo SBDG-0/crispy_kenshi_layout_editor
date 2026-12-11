@@ -9,3 +9,7 @@ dist/
 
 /AGENTS.md
 /GITHUB_PAGES_SETUP.md
+
+# Generated release workflow output
+/release-artifacts/
+/release-build/
