@@ -23,12 +23,6 @@ Open [the editor](site/Kenshi_UI_Layout_Editor_0.2.9.5.html) in desktop Chrome o
 
 Alt + wheel zooms by 5%; Shift gives finer canvas movement; Alt while resizing preserves the aspect ratio. The inspector includes the full shortcut list.
 
-## Host on GitHub Pages
-
-Follow [GITHUB_PAGES_SETUP.md](GITHUB_PAGES_SETUP.md). It covers copying this repository, publishing with GitHub Desktop or Git, enabling Pages, updating the editor and troubleshooting.
-
-The included [workflow](.github/workflows/pages.yml) validates and deploys `site/`. No server, npm install or build framework is required.
-
 ## Local files and browser support
 
 The editor has no file-upload service. Layouts and linked custom dependency folders are read in the visitor's browser after they choose them. The hosted page downloads its bundled assets normally. Browser settings and remembered handles belong to that browser/profile and origin; permission may need reconnecting.
