@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 0.3 0.509259" align="Default" layer="Window" name="Root">
+        <Property key="Depth" value="1"/>
+        <Widget type="Button" skin="Kenshi_SpeedArrowLeftSkin" position_real="0.184028 0.0654545 0.0555556 0.0927273" name="LeftButton"/>
+        <Widget type="Button" skin="Kenshi_SpeedArrowRightSkin" position_real="0.760417 0.0654545 0.0555556 0.0927273" name="RightButton"/>
+        <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.00181818 1 0.0636364" name="lbChooseBeginning">
+            <Property key="Caption" value="CHOOSE YOUR BEGINNING"/>
+            <Property key="FontHeight" value="0"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Large"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.239583 0.0581818 0.520833 0.109091" name="TitleTextBox">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="Caption" value="Wanderer"/>
+            <Property key="FontName" value="Kenshi_StandardFont_Large"/>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_GenericTextBox" position_real="0.00868056 0.161818 0.979167 0.623636" align="Stretch">
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.00886525 0.0437318 0.973404 0.912536" align="Stretch" name="DescriptionPanel"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.269097 0.881818 0.416667 0.1" name="BeginButton">
+            <Property key="Caption" value="BEGIN"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Large"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.295139 0.8 0.364583 0.0636364" name="AdvancedButton">
+            <Property key="Caption" value="ADVANCED OPTIONS"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.809028 0.918182 0.173611 0.0636364" name="CancelButton">
+            <Property key="Caption" value="CANCEL"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="ItemBox" skin="Kenshi_ItemBoxEmpty" position_real="0 0 1 1" align="Stretch" layer="Main" name="Root">
+        <Property key="VerticalAlignment" value="true"/>
+        <Property key="NeedDragDrop" value="false"/>
+    </Widget>
+</MyGUI>

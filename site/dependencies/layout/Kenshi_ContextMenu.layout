@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position_real="0 0 0.125 0.0685185" layer="Popup" name="Root">
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 1 1" align="Stretch">
+            <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 0.472973">
+                <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0 0 1 1" align="Stretch" name="NameText">
+                    <Property key="Caption" value="Title"/>
+                    <Property key="TextAlign" value="Center"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="PanelEmpty" position_real="0 0.472973 1 0.527027" align="Stretch" layer="Popup" name="OptionsList">
+                <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 1" align="Stretch" name="Option">
+                    <Widget type="Button" skin="Kenshi_Button1" position_real="0.0208333 0.0512821 0.791667 0.897436" align="Default" name="Button">
+                        <Property key="Caption" value="Button CTX"/>
+                    </Widget>
+                    <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.8125 0.0512821 0.1875 0.897436" name="Value">
+                        <Property key="Caption" value="100%"/>
+                        <Property key="TextAlign" value="Center"/>
+                    </Widget>
+                </Widget>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

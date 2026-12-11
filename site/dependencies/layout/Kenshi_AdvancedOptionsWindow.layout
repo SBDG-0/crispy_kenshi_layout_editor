@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowC" position_real="0 0 0.3 0.47037" align="Default" layer="Window" name="Root">
+        <Property key="Depth" value="1"/>
+        <Property key="Caption" value="ADVANCED OPTIONS"/>
+        <Property key="Movable" value="false"/>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0.0175439 0.0215983 0.957895 0.738661" align="Stretch" name="Datapanel"/>
+        <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.0175439 0.760259 0.957895 0.224622" align="Stretch" name="TooltipPanel"/>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

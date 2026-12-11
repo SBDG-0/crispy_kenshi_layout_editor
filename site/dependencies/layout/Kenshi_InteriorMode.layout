@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.125 0.625" layer="Window" name="Root">
+        <Property key="Caption" value="Layout"/>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0 0.835294 1 0.161345" layer="Main" name="interior">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0737705 0 0.827869 0.239583" name="interiorMode">
+                <Property key="Caption" value="INTERIOR EDIT MODE"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_TickButton1" position_real="0.0737705 0.302083 0.827869 0.239583" name="showhide">
+                <Property key="Caption" value="Toggle Interior View"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button2" position_real="0.0737705 0.614583 0.409836 0.239583" name="clear">
+                <Property key="Caption" value="CLEAR"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button2" position_real="0.516393 0.614583 0.393443 0.21875" name="clearnodes">
+                <Property key="Caption" value="Clear Nodes"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 0.431933" layer="Main" name="intlistwin">
+            <Widget type="EditBox" skin="Kenshi_EditBox" position_real="0.0409836 0.758755 0.909836 0.0933852" name="intnamebox">
+                <Property key="ReadOnly" value="false"/>
+                <Property key="MultiLine" value="false"/>
+                <Property key="Password" value="false"/>
+                <Property key="OverflowToTheLeft" value="true"/>
+                <Property key="Static" value="false"/>
+                <Property key="WordWrap" value="false"/>
+                <Property key="Enabled" value="true"/>
+                <Property key="NeedKey" value="true"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0409836 0.871595 0.270492 0.0894942" name="intsave">
+                <Property key="Caption" value="Save"/>
+            </Widget>
+            <Widget type="ListBox" skin="Kenshi_ListBox" position_real="0.0409836 0.143969 0.901639 0.575875" name="intlistbox">
+                <Property key="Enabled" value="true"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.139344 0 0.606557 0.0622568" name="titlelabel">
+                <Property key="TextColour" value="1 1 1"/>
+                <Property key="Caption" value="[none selected]"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button2" position_real="0.0409836 0 0.0983607 0.0622568" name="centerbutton">
+                <Property key="Caption" value="-&gt;"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.737705 0.871595 0.180328 0.0894942" name="intdel">
+                <Property key="Caption" value="Del"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0819672 0.0700389 0.795082 0.0661479" name="lbInterior">
+                <Property key="Caption" value="[INTERIOR] (furniture)"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0 0.431933 1 0.401681" layer="Back" name="extlistwin">
+            <Widget type="ListBox" skin="Kenshi_ListBox" position_real="0.0409836 0.0920502 0.901639 0.598326" name="extlistbox">
+                <Property key="Enabled" value="true"/>
+            </Widget>
+            <Widget type="EditBox" skin="Kenshi_EditBox" position_real="0.0409836 0.728033 0.901639 0.0962343" name="extnamebox">
+                <Property key="ReadOnly" value="false"/>
+                <Property key="Password" value="false"/>
+                <Property key="MultiLine" value="false"/>
+                <Property key="OverflowToTheLeft" value="true"/>
+                <Property key="Static" value="false"/>
+                <Property key="WordWrap" value="false"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0409836 0.861925 0.270492 0.0962343" name="extsave">
+                <Property key="Caption" value="Save"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.737705 0.866109 0.196721 0.0962343" name="extdel">
+                <Property key="Caption" value="Del"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0983607 0.0041841 0.819672 0.0753138" name="lbExterior">
+                <Property key="Caption" value="[EXTERIOR] (signs and NPCs)"/>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

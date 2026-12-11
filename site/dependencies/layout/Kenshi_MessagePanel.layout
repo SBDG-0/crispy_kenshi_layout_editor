@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_MessageSkin" position_real="0 0 0.359375 0.0648148" layer="Popup" name="Root">
+        <Widget type="EditBox" skin="Kenshi_WordWrapEmpty_StandardText_Large" position_real="0.0724638 0 0.855072 1" align="Stretch" name="MessageTextBox">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="WordWrap" value="true"/>
+            <Property key="MultiLine" value="true"/>
+            <Property key="Static" value="true"/>
+            <Property key="InheritsAlpha" value="true"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

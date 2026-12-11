@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 1" align="Stretch" layer="Back" name="Root">
+        <Property key="InheritsPick" value="true"/>
+        <Property key="NeedMouse" value="false"/>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0.7 0 0.3 1.00185" align="Right VStretch" name="TabsPanel">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.104167 0.00924214 0.251736 0.0369686" align="Left Top" name="BodyTabButton">
+                <Property key="Caption" value="BODY"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.373264 0.00924214 0.251736 0.0369686" align="HCenter Top" name="FaceTabButton">
+                <Property key="Caption" value="FACE"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.642361 0.00924214 0.251736 0.0369686" align="Right Top" name="HairTabButton">
+                <Property key="Caption" value="HAIR"/>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_Input1OutputLineSkin" position_real="0.0659722 0.0508318 0.868056 0.0138632"/>
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.0173611 0.0683919 0.965278 0.86414" align="Left VStretch" name="TabsPanelContent"/>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.369792 0.944547 0.260417 0.0369686" align="HCenter Bottom" name="RandomiseButton">
+                <Property key="Caption" value="RANDOMISE"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0868056 0.944547 0.260417 0.0369686" align="Left Bottom" name="RandomiseAllButton">
+                <Property key="Caption" value="RANDOMISE ALL"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.652778 0.944547 0.260417 0.0369686" align="Right Bottom" name="ResetButton">
+                <Property key="Caption" value="RESET ALL"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 0.161458 0.398148" align="Left Top" name="NamePanel">
+            <Widget type="EditBox" skin="Kenshi_EditBox" position_real="0.0322581 0.0232558 0.935484 0.0837209" name="NameText">
+                <Property key="Caption" value="NAME"/>
+                <Property key="TextAlign" value="Center"/>
+                <Property key="MultiLine" value="false"/>
+                <Property key="MaxTextLength" value="30"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_SpeedArrowLeftSkin" position_real="0.0483871 0.151163 0.0935484 0.118605" name="RaceLeftButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowRightSkin" position_real="0.822581 0.151163 0.1 0.118605" name="RaceRightButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowLeftSkin" position_real="0.0483871 0.302326 0.0935484 0.118605" name="SubRaceLeftButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowRightSkin" position_real="0.822581 0.302326 0.1 0.118605" name="SubRaceRightButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowLeftSkin" position_real="0.0483871 0.453488 0.0935484 0.118605" name="GenderLeftButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowRightSkin" position_real="0.822581 0.453488 0.1 0.118605" name="GenderRightButton"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowLeftSkin" position_real="0.264516 0.860465 0.0903226 0.116279" name="CharLeftArrow"/>
+            <Widget type="Button" skin="Kenshi_SpeedArrowRightSkin" position_real="0.596774 0.860465 0.0967742 0.116279" name="CharRightArrow"/>
+            <Widget type="Widget" skin="Kenshi_SpeedTextboxSkin" position_real="0.370968 0.848837 0.209677 0.132558">
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0 0 1 1" name="CharIndexText">
+                    <Property key="Caption" value="2/5"/>
+                    <Property key="TextAlign" value="Center"/>
+                </Widget>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0806452 0.604651 0.348387 0.0837209" name="ImportButton">
+                <Property key="Caption" value="IMPORT"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.548387 0.604651 0.348387 0.0837209" name="ExportButton">
+                <Property key="Caption" value="EXPORT"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_TickButton1" position_real="0.306452 0.709302 0.354839 0.0604651" name="ClothesButton">
+                <Property key="Caption" value="CLOTHES"/>
+                <Property key="StateSelected" value="true"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.145161 0.162791 0.677419 0.0953488" name="RaceText">
+                <Property key="Caption" value="RACE"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.145161 0.313953 0.677419 0.0953488" name="SubRaceText">
+                <Property key="Caption" value="SUBRACE"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.145161 0.465116 0.677419 0.0953488" name="GenderText">
+                <Property key="Caption" value="GENDER"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.113953 1 0.055814" name="lbRace">
+                <Property key="Caption" value="RACE"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.267442 1 0.055814" name="lbSubRace">
+                <Property key="Caption" value="SUBRACE"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.418605 1 0.055814" name="lbGender">
+                <Property key="Caption" value="GENDER"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.790698 1 0.0697674" name="lbChangeCharacter">
+                <Property key="Caption" value="CHANGE CHARACTER"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0.905556 0.161458 0.0962963" align="Left Bottom" name="ConfirmPanel">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0645161 0.192308 0.870968 0.615385" align="Stretch" name="ConfirmButton">
+                <Property key="Caption" value="CONFIRM"/>
+                <Property key="FontName" value="Kenshi_PaintedTextFont_Large"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0.402778 0.161458 0.240741" align="Left Top" name="DescriptionPanel">
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.0153846 1 0.115385" name="lbRaceDescription">
+                <Property key="Caption" value="RACE DESCRIPTION"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="EditBox" skin="Kenshi_WordWrap" position_real="0.016129 0.115385 0.967742 0.865385" align="Stretch" name="DescriptionPanelText">
+                <Property key="Static" value="true"/>
+                <Property key="ReadOnly" value="true"/>
+                <Property key="WordWrap" value="true"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0.652778 0.161458 0.240741" align="Left VStretch" name="StatsPanel">
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0 0.0153846 1 0.115385" name="lbRaceStats">
+                <Property key="Caption" value="RACE STATS"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.016129 0.115385 0.967742 0.865385" align="Stretch" name="StatsPanelText"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

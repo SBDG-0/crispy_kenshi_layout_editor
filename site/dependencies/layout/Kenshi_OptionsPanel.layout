@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_Window" position_real="0 0 0.615625 0.868519" align="Stretch" layer="Window" name="Root">
+        <Property key="Caption" value="Options"/>
+        <Widget type="TabControl" skin="Kenshi_TabControl" position_real="0 0.0145577 0.996599 0.783875" align="Stretch" name="OptionsTab"/>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0.921613 0.996599 0.0795073" align="HStretch Bottom">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.918089 0.211268 0.0767918 0.56338" name="CloseButton">
+                <Property key="Caption" value="CLOSE"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.179181 0.211268 0.0767918 0.56338" name="DefaultButton">
+                <Property key="Visible" value="false"/>
+                <Property key="Caption" value="DEFAULT"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0.0042517 0.804031 0.988095 0.111982" align="Stretch" name="TooltipPanel">
+            <Property key="Static" value="true"/>
+            <Property key="MultiLine" value="true"/>
+            <Property key="WordWrap" value="true"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

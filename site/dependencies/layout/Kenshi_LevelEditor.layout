@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 0.395833 0.0740741" layer="Window" name="Root">
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.0131579 0 0.210526 0.3125" name="towns">
+            <Property key="Caption" value="Town Placement"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.0131579 0.3125 0.210526 0.3125" name="populate">
+            <Property key="Caption" value="Reset Population"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.243421 0 0.210526 0.3125" name="buildings">
+            <Property key="Caption" value="Buildings"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.243421 0.3125 0.210526 0.3125" name="items">
+            <Property key="Caption" value="Items"/>
+        </Widget>
+        <Widget type="ComboBox" skin="Kenshi_ComboBox" position_real="0.723684 0.0625 0.263158 0.3125" name="mod">
+            <Property key="Static" value="true"/>
+            <Property key="ReadOnly" value="true"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.723684 0.375 0.131579 0.5625" name="save">
+            <Property key="Caption" value="Save Mod"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.861842 0.375 0.125 0.5625" name="exit">
+            <Property key="Caption" value="Exit"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.473684 0 0.217105 0.3125" name="navmesh">
+            <Property key="Caption" value="Navmesh Tools"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.473684 0.3125 0.217105 0.3125" name="features">
+            <Property key="Caption" value="Terrain Features"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.473684 0.625 0.217105 0.3125" name="fogfeatures">
+            <Property key="Caption" value="Terrain Fog"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.243421 0.625 0.210526 0.3125" name="snaps">
+            <Property key="Caption" value="Update Snaps"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

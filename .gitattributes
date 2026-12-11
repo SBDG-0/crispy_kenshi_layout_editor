@@ -1,0 +1,11 @@
+* text=auto
+*.html text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.xml -text
+*.layout -text
+*.ttf binary
+*.png binary

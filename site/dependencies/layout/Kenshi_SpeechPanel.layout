@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_SpeechPanelSkin" position_real="0 0 0.234375 0.0222222" layer="Dialog" name="Root">
+        <Property key="NeedKey" value="false"/>
+        <Property key="NeedMouse" value="false"/>
+        <Property key="NeedToolTip" value="false"/>
+        <Widget type="EditBox" skin="Kenshi_WordWrapEmpty" position_real="0.0688889 0.125 0.855556 0.75" align="Stretch" name="SpeechText">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="TextShadow" value="true"/>
+            <Property key="TextShadowColour" value="0 0 0"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 1" layer="Middle" name="Root">
+        <Property key="InheritsPick" value="true"/>
+        <Property key="NeedKey" value="false"/>
+        <Property key="NeedMouse" value="false"/>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0.302083 0.12037 0.413542 0.566667" name="TradePanel">
+            <Property key="Caption" value="Character Selection"/>
+            <Widget type="ScrollView" skin="Kenshi_ScrollViewEmpty" position_real="0.0125945 0.0653595 0.981108 0.836601" align="Stretch" name="CharacterSelectionItemBox">
+                <Property key="NeedDragDrop" value="false"/>
+                <Property key="CanvasSize" value="779 512"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.842569 0.918301 0.144836 0.0571895" align="Right Bottom" name="ConfirmButton">
+                <Property key="Caption" value="CONFIRM"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.691436 0.918301 0.138539 0.0571895" align="Right Bottom" name="CancelButton">
+                <Property key="Caption" value="CANCEL"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxPaintedText_Large" position_real="0 0.00653595 0.510076 0.0588235" align="HStretch Top" name="CaptionTextBox">
+                <Property key="Caption" value="TITLE"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBoxFlat" position_real="0.765743 0.00816994 0.234257 0.0620915" align="Right Top">
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0537634 0.236842 0.61828 0.526316" align="Left VCenter" name="lbTotalMoney">
+                    <Property key="Caption" value="Total:"/>
+                    <Property key="TextAlign" value="Left VCenter"/>
+                </Widget>
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.252688 0.236842 0.693548 0.526316" align="Right VCenter" name="MoneyAmountTextBox">
+                    <Property key="Caption" value="c.1000"/>
+                    <Property key="TextAlign" value="Right VCenter"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBoxFlatSkin" position_real="0.0239295 0.931373 0.125945 0.0506536" align="Left Bottom">
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.09 0.225806 0.8 0.548387" name="SelectedTotalTextBox">
+                    <Property key="Caption" value="0 / 0"/>
+                    <Property key="TextAlign" value="Center"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBoxFlatSkin" position_real="0.502519 0.00816994 0.270781 0.0620915">
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0465116 0.236842 0.665116 0.526316" align="Left VCenter" name="lbBuyersMoney">
+                    <Property key="Caption" value="Buyer&apos;s money:"/>
+                </Widget>
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.446512 0.236842 0.506977 0.526316" align="Right VCenter" name="TotalMoneyBuyer">
+                    <Property key="Caption" value="c.1000"/>
+                    <Property key="TextAlign" value="Right Top"/>
+                </Widget>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

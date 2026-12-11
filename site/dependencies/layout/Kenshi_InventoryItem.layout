@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position="0 0 25 25" layer="Info" name="Root">
+        <Property key="NeedMouse" value="false"/>
+        <Property key="NeedKey" value="false"/>
+        <Property key="InheritsPick" value="false"/>
+        <Widget type="Widget" skin="WhiteSkin" position="1 1 23 23" align="Stretch" name="Background">
+            <Property key="Colour" value="0 0 0"/>
+            <Property key="Alpha" value="0.5"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position_real="0 0 1 1" align="Stretch" name="ItemImage">
+            <Property key="InheritsAlpha" value="false"/>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position="0 0 23 23" align="Stretch" name="QuantityText">
+                <Property key="TextAlign" value="Right Bottom"/>
+                <Property key="Caption" value="1"/>
+                <Property key="TextColour" value="1 1 1"/>
+                <Property key="FontName" value="Kenshi_StandardFont_Medium"/>
+                <Property key="TextShadow" value="true"/>
+                <Property key="TextShadowColour" value="0 0 0"/>
+            </Widget>
+            <Widget type="Widget" skin="WhiteSkin" position="1 20 23 4" align="HStretch Bottom">
+                <Property key="Colour" value="0 0 0"/>
+                <Widget type="Widget" skin="WhiteSkin" position="1 1 21 2" align="Stretch" name="ChargeBar"/>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

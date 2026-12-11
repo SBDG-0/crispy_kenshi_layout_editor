@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.0989583 0.208333" layer="Window" name="Root">
+        <Property key="Caption" value="INVENTORY"/>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0 0 0.978261 1" align="Stretch" name="Content">
+            <Widget type="Widget" skin="Kenshi_InventorySlotSkin" position_real="0.0833333 0.222222 0.833333 0.555556" align="Default" name="backpack_content"/>
+            <Widget type="Button" skin="Kenshi_Button2" position_real="0.233333 0.822222 0.527778 0.144444" align="HCenter Bottom" name="ArrangeButton">
+                <Property key="Caption" value="ARRANGE"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.0333333 0.0277778 0.933333 0.166667" align="HCenter Top" name="ResearchButton">
+                <Property key="TextAlign" value="Center"/>
+                <Property key="Caption" value="SHOW RESEARCH"/>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.28125 0.555556" layer="Window" name="Root">
+        <Property key="Caption" value="TRADER"/>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0 0 0.992509 0.990991" align="Stretch" name="Content">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.409434 0.925455 0.179245 0.0545455" align="HCenter Bottom" name="ArrangeButton">
+                <Property key="Caption" value="ARRANGE"/>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBoxFlatSkin" position_real="0.0264151 0 0.383019 0.0745455">
+                <Widget type="Widget" skin="PanelEmpty" position_real="0.103448 0.268293 0.793103 0.463415" name="datapanel">
+                    <Property key="Caption" value="Money"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_InventorySlotSkin" position_real="0.0188679 0.0727273 0.849057 0.818182" name="backpack_content"/>
+            <Widget type="ScrollView" skin="Kenshi_ScrollView" position_real="0.0188679 0.0727273 0.962264 0.818182" name="scrollview_backpack_content">
+                <Property key="CanvasSize" value="450 600"/>
+                <Property key="CanvasAlign" value="Default"/>
+                <Property key="VisibleHScroll" value="false"/>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

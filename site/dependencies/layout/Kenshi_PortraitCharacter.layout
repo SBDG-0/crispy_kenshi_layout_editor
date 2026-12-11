@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position="0 0 136 136" name="Root">
+        <Property key="NeedKey" value="false"/>
+        <Property key="NeedMouse" value="false"/>
+        <Widget type="ImageBox" skin="ImageBox" position="0 0 135 135" align="Stretch" name="BackgroundImage">
+            <Property key="ImageResource" value="Kenshi_PortraitImage"/>
+            <Property key="ImageGroup" value="Background"/>
+            <Property key="ImageName" value="Normal"/>
+            <Property key="Depth" value="5"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position="6 5 124 124" align="Stretch" name="BackImage">
+            <Property key="ImageResource" value="Kenshi_PortraitImage"/>
+            <Property key="ImageGroup" value="BackOverlay"/>
+            <Property key="Visible" value="true"/>
+            <Property key="Depth" value="4"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position="6 6 124 123" align="Stretch" name="FrontImage">
+            <Property key="ImageResource" value="Kenshi_PortraitImage"/>
+            <Property key="ImageGroup" value="FrontOverlay"/>
+            <Property key="Depth" value="2"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position="6 6 124 123" align="Stretch" name="PortraitImage">
+            <Property key="Depth" value="3"/>
+        </Widget>
+        <Widget type="EditBox" skin="Kenshi_TextboxStandardText" position="4 4 128 126" align="Stretch" name="NameText">
+            <Property key="Caption" value="Name"/>
+            <Property key="TextAlign" value="HCenter Bottom"/>
+            <Property key="TextColour" value="1 1 1"/>
+            <Property key="TextShadow" value="true"/>
+            <Property key="TextShadowColour" value="0 0 0"/>
+            <Property key="Depth" value="1"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_PortraitFrameSkin" position="0 0 136 136" align="Stretch" name="BorderPanel">
+            <Property key="Depth" value="0"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

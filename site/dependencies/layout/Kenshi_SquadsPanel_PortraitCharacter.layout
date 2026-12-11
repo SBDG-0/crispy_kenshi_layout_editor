@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position_real="0 0 0.0416667 0.0740741" name="Root">
+        <Property key="NeedKey" value="false"/>
+        <Property key="NeedMouse" value="false"/>
+        <Widget type="Widget" skin="WhiteSkin" position_real="0 0 1.175 1.175" align="Stretch">
+            <Property key="Colour" value="0.458 0.423 0.396"/>
+            <Property key="Depth" value="5"/>
+        </Widget>
+        <Widget type="ImageBox" skin="ImageBox" position_real="0.0375 0.0375 0.9125 0.9125" align="Stretch" name="PortraitImage"/>
+        <Widget type="EditBox" skin="Kenshi_TextboxStandardText" position_real="0.05 0.05 0.9 0.8875" align="Stretch" name="NameText">
+            <Property key="TextAlign" value="HCenter Bottom"/>
+            <Property key="TextColour" value="1 1 1"/>
+            <Property key="TextShadow" value="true"/>
+            <Property key="TextColour" value="0.707602 0.707602 0.707602"/>
+            <Property key="Caption" value="Name"/>
+            <Property key="FontName" value="Kenshi_StandardFont_MediumSmall"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_PortraitFrameSkin" position_real="-0.0375 -0.025 1.0625 1.05" align="Stretch" name="BorderPanel">
+            <Property key="StateSelected" value="true"/>
+            <Property key="Colour" value="0 0 0"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

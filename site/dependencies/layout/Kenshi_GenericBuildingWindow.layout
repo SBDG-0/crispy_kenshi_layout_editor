@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.208854 0.398148" layer="Window" name="Root">
+        <Property key="Caption" value="BUILDING NAME"/>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0.0126582 0 0.977215 0.116883" align="HStretch Top" name="CraftingPanel">
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0 0.0888889 0.673575 0.822222" align="HStretch VCenter" name="CraftingName">
+                <Property key="MultiLine" value="false"/>
+                <Property key="ReadOnly" value="true"/>
+                <Property key="Static" value="true"/>
+                <Property key="VisibleHScroll" value="false"/>
+                <Property key="VisibleVScroll" value="false"/>
+                <Property key="Caption" value="Current crafing object"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0.663212 0.177778 0.321244 0.622222" align="Right VCenter" name="QueueButton">
+                <Property key="Caption" value="QUEUE..."/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0.0126582 0.116883 0.977215 0.0909091" align="HStretch Top" name="TitlesPanel">
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0 0 0.5 1" align="Stretch" name="InputTitleText">
+                <Property key="Caption" value="INPUTS"/>
+                <Property key="FontName" value="Kenshi_PaintedTextFont_Medium"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.5 0 0.5 1" align="Stretch" name="OutputTitleText">
+                <Property key="Caption" value="OUTPUT"/>
+                <Property key="FontName" value="Kenshi_PaintedTextFont_Medium"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0.0126582 0.207792 0.977215 0.763636" align="Default" name="InputOutputPanel">
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.5 0 0.5 1" align="Default" name="OutputColumn">
+                <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0 0 1 0.5" align="Default" name="OutputPanel">
+                    <Widget type="Widget" skin="PanelEmpty" position_real="0.0518135 0.312925 0.880829 0.578231" align="Stretch" name="OutputContent">
+                        <Widget type="Widget" skin="Kenshi_InventorySlotSkin" position_real="0 0 0.882353 0.294118" align="Left Top" name="out"/>
+                        <Widget type="ProgressBar" skin="Kenshi_ProgressBarFill" position_real="0 0.529412 1 0.294118" align="Left Bottom" name="OutputProgressBar">
+                            <Property key="Range" value="100"/>
+                        </Widget>
+                    </Widget>
+                    <Widget type="EditBox" skin="Kenshi_TextboxStandardText" position_real="0.0518135 0.0544218 0.880829 0.22449" align="HStretch Top" name="OutputText">
+                        <Property key="Caption" value="Output"/>
+                        <Property key="TextAlign" value="Center"/>
+                        <Property key="MultiLine" value="true"/>
+                        <Property key="WordWrap" value="true"/>
+                    </Widget>
+                </Widget>
+                <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0 0.5 1 0.5" align="Default" name="OutputDataPanel">
+                    <Property key="Visible" value="false"/>
+                    <Widget type="Widget" skin="PanelEmpty" position_real="0.0518135 0.0680272 0.896373 0.863946" align="Stretch"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="PanelEmpty" position_real="0 0 0.5 1" name="InputColumn">
+                <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0 0 1 0.5" name="Input1Panel">
+                    <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0518135 0.0544218 0.880829 0.136054" align="HStretch Top" name="Input1Text">
+                        <Property key="Caption" value="Input 1"/>
+                        <Property key="TextAlign" value="Center"/>
+                    </Widget>
+                    <Widget type="TextBox" skin="Kenshi_TextboxStandardText_Small" position_real="0.0518135 0.176871 0.880829 0.102041" align="HStretch Top" name="Input1StatusText">
+                        <Property key="Caption" value="Input 1 status"/>
+                        <Property key="TextAlign" value="Center"/>
+                    </Widget>
+                    <Widget type="Widget" skin="PanelEmpty" position_real="0.0518135 0.312925 0.880829 0.605442" align="Stretch" name="Input1Content">
+                        <Widget type="Widget" skin="Kenshi_InventorySlotSkin" position_real="0 0 0.882353 0.280899" align="Left Top" name="in1"/>
+                        <Widget type="ProgressBar" skin="Kenshi_ProgressBarFill" position_real="0 0.505618 1 0.280899" align="Left Bottom" name="Input1ProgressBar">
+                            <Property key="Range" value="100"/>
+                        </Widget>
+                    </Widget>
+                </Widget>
+                <Widget type="Widget" skin="Kenshi_GenericTextBoxSkin" position_real="0 0.5 1 0.5" name="Input2Panel">
+                    <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0518135 0.0408163 0.880829 0.136054" align="HStretch Top" name="Input2Text">
+                        <Property key="Caption" value="Input 2"/>
+                        <Property key="TextAlign" value="Center"/>
+                    </Widget>
+                    <Widget type="TextBox" skin="Kenshi_TextboxStandardText_Small" position_real="0.0518135 0.176871 0.880829 0.102041" align="HStretch Top" name="Input2StatusText">
+                        <Property key="Caption" value="Input 2 status"/>
+                        <Property key="TextAlign" value="Center"/>
+                    </Widget>
+                    <Widget type="Widget" skin="PanelEmpty" position_real="0.0518135 0.312925 0.880829 0.605442" align="Stretch" name="Input2Content">
+                        <Widget type="Widget" skin="Kenshi_InventorySlotSkin" position_real="0 0 0.882353 0.280899" align="Left Top" name="in2"/>
+                        <Widget type="ProgressBar" skin="Kenshi_ProgressBarFill" position_real="0 0.505618 1 0.280899" align="Left Bottom" name="Input2ProgressBar">
+                            <Property key="Range" value="100"/>
+                        </Widget>
+                    </Widget>
+                </Widget>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position="265 175 260 420" layer="Window" name="Root">
+        <Property key="Caption" value="Fog Volumes"/>
+        <Widget type="ComboBox" skin="Kenshi_ComboBox" position="0 0 130 25" align="HStretch Top" name="types">
+            <Property key="Static" value="true"/>
+            <Property key="AddItem" value="Block"/>
+            <Property key="AddItem" value="Sphere"/>
+            <Property key="AddItem" value="Cylinder"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position="130 0 55 25" align="Right Top" name="add">
+            <Property key="Caption" value="Add"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position="185 0 60 25" align="Right Top" name="remove">
+            <Property key="Caption" value="Del"/>
+        </Widget>
+        <Widget type="ListBox" skin="Kenshi_ListBox" position="0 25 252 130" align="Stretch" name="listbox"/>
+        <Widget type="Widget" skin="PanelEmpty" position="0 155 252 230" align="HStretch Bottom" name="data"/>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

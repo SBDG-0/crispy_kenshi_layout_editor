@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 0.354167 0.300926" align="Default" layer="Window" name="Root">
+        <Property key="Depth" value="1"/>
+        <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.00735294 0.0153846 0.985294 0.107692" align="HStretch Top" name="lbTitle">
+            <Property key="Caption" value="LOAD GAME"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Large"/>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_GenericTextBox" position_real="0.661765 0.132308 0.326471 0.513846" align="Right Top">
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.027027 0.0359281 0.945946 0.934132" align="Stretch" name="InfoPanel"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.666176 0.836923 0.147059 0.123077" align="Right Bottom" name="LoadButton">
+            <Property key="Caption" value="LOAD"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.838235 0.836923 0.147059 0.123077" align="Right Bottom" name="CancelButton">
+            <Property key="Caption" value="CANCEL"/>
+        </Widget>
+        <Widget type="MultiListBox" skin="Kenshi_MultiListBox" position_real="0.0102941 0.135385 0.644118 0.833846" align="Stretch" name="GamesList"/>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.660294 0.664615 0.280882 0.129231" align="Right Top" name="lbResetSquadPosition">
+            <Property key="Caption" value="Reset squad positions"/>
+            <Property key="TextAlign" value="Left VCenter"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.935294 0.676923 0.0514706 0.107692" align="Right Top" name="ResetTickBox"/>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

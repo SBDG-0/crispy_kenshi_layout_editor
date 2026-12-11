@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelSkin" position_real="0.314706 0.217778 0.264706 0.27" layer="Back" name="_Main">
+        <Widget type="Button" skin="CheckBox" position_real="0.02 0.0288066 0.328889 0.090535" name="ch1">
+            <Property key="Caption" value="Blocks only"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+        <Widget type="Button" skin="CheckBox" position_real="0.02 0.234568 0.328889 0.0946502" name="ch2">
+            <Property key="FontHeight" value="16"/>
+            <Property key="Caption" value="Chase"/>
+            <Property key="Enabled" value="true"/>
+        </Widget>
+        <Widget type="Button" skin="CheckBox" position_real="0.02 0.436214 0.308889 0.0987654" name="ch3">
+            <Property key="FontHeight" value="16"/>
+            <Property key="Caption" value="Taunt"/>
+            <Property key="Enabled" value="true"/>
+        </Widget>
+        <Widget type="Button" skin="CheckBox" position_real="0.02 0.337449 0.308889 0.0946502" name="ch4">
+            <Property key="FontHeight" value="16"/>
+            <Property key="Caption" value="Ranged"/>
+            <Property key="Enabled" value="false"/>
+        </Widget>
+        <Widget type="Button" skin="RadioBox" position_real="0.0311111 0.617284 0.208889 0.0699589" name="run">
+            <Property key="Caption" value="Run"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+        <Widget type="Button" skin="RadioBox" position_real="0.0311111 0.695473 0.228889 0.090535" name="jog">
+            <Property key="Caption" value="Jog"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+        <Widget type="Button" skin="RadioBox" position_real="0.0311111 0.781893 0.208889 0.090535" name="walk">
+            <Property key="Caption" value="Walk"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+        <Widget type="Button" skin="Button" position_real="0.355556 0.687243 0.257778 0.106996" name="medbut">
+            <Property key="Caption" value="MEDIC"/>
+        </Widget>
+        <Widget type="Button" skin="Button" position_real="0.355556 0.835391 0.257778 0.106996" name="rescuebut">
+            <Property key="Caption" value="RESCUE"/>
+        </Widget>
+        <Widget type="TextBox" skin="TextBox" position_real="0.34 0.0123457 0.6 0.0617284" name="title">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="FontHeight" value="14"/>
+        </Widget>
+        <Widget type="List" skin="List" position_real="0.346667 0.0781893 0.608889 0.580247" name="datapanel"/>
+        <Widget type="Button" skin="CheckBox" position_real="0.02 0.123457 0.32 0.0864198" name="ch5">
+            <Property key="Caption" value="Non-Combat"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+        <Widget type="Button" skin="Button" position_real="0.655556 0.720165 0.3 0.197531" name="prospecting">
+            <Property key="Caption" value="PROSPECTING"/>
+        </Widget>
+        <Widget type="Button" skin="CheckBox" position_real="0.0222222 0.864198 0.266667 0.102881" name="stealth">
+            <Property key="Caption" value="[Stealth]"/>
+            <Property key="FontHeight" value="16"/>
+        </Widget>
+    </Widget>
+</MyGUI>

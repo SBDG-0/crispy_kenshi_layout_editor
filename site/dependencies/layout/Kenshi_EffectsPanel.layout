@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.507292 0.453704" layer="Window" name="Root">
+        <Property key="Caption" value="Effects"/>
+        <Widget type="ComboBox" skin="Kenshi_ComboBox" position_real="0.00619835 0.094382 0.253099 0.0651685" name="EffectsListCombo">
+            <Property key="MultiLine" value="false"/>
+            <Property key="ReadOnly" value="true"/>
+            <Property key="Static" value="true"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.0966292 0.114669 0.058427" name="AddEffectButton">
+            <Property key="Caption" value="Add"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.222472 0.114669 0.058427" name="UpdateEffectsListButton">
+            <Property key="Caption" value="Update list"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.00516529 0.170787 0.153926 0.0359551">
+            <Property key="Caption" value="Active effects:"/>
+            <Property key="TextColour" value="1 1 1"/>
+        </Widget>
+        <Widget type="ListBox" skin="Kenshi_ListBox" position_real="0.00309917 0.217978 0.253099 0.764045" name="ActiveEffectsList"/>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.264463 0.404494 0.114669 0.058427" name="StartEffectButton">
+            <Property key="Caption" value="Start"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.264463 0.474157 0.114669 0.058427" name="StopEffectButton">
+            <Property key="Caption" value="STOP"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.264463 0.334831 0.114669 0.058427" name="RestartEffectButton">
+            <Property key="Caption" value="Restart"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.264463 0.575281 0.114669 0.058427" name="MoveEffectButton">
+            <Property key="Caption" value="Move"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.683146 0.114669 0.058427" name="UpdateEffectButton">
+            <Property key="Caption" value="Update"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.757303 0.114669 0.058427" name="RemoveEffectButton">
+            <Property key="Caption" value="Remove"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.844944 0.114669 0.058427" name="UpdateAllEffectsButton">
+            <Property key="Caption" value="Update all"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.26343 0.919101 0.114669 0.058427" name="RemoveAllEffectsButton">
+            <Property key="Caption" value="Remove all"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="ComboBox" skin="Kenshi_ComboBox" position_real="0.413223 0.0921348 0.154959 0.0651685" name="VolumeTypesCombo">
+            <Property key="ReadOnly" value="true"/>
+            <Property key="Static" value="true"/>
+            <Property key="MultiLine" value="false"/>
+            <Property key="AddItem" value="Sphere"/>
+            <Property key="AddItem" value="Cylinder"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.409091 0.011236 0.581612 0.0786517">
+            <Property key="Caption" value="Manual volumes"/>
+            <Property key="TextAlign" value="Center"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.00309917 0.011236 0.397727 0.0786517">
+            <Property key="Caption" value="Effects"/>
+            <Property key="TextAlign" value="Center"/>
+        </Widget>
+        <Widget type="ListBox" skin="Kenshi_ListBox" position_real="0.413223 0.177528 0.154959 0.802247" name="ActiveVolumesList"/>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.582645 0.094382 0.114669 0.058427" name="AddVolumeButton">
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+            <Property key="Caption" value="Add"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.582645 0.182022 0.114669 0.058427" name="RemoveVolumeButton">
+            <Property key="Caption" value="Remove"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Widget" skin="PanelEmpty" position_real="0.582645 0.260674 0.409091 0.714607" name="VolumeControlPanel">
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0 0 0.280303 0.081761" name="VolumePositionButton">
+                <Property key="Caption" value="Position"/>
+                <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+            </Widget>
+            <Widget type="Button" skin="Kenshi_Button1" position_real="0 0.0943396 0.280303 0.081761" name="VolumePosition2Button">
+                <Property key="Caption" value="Position 2"/>
+                <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.30303 0 0.69697 0.081761" name="PositionVolumeText">
+                <Property key="TextColour" value="1 1 1"/>
+                <Property key="Caption" value="x: 0.0, y: 0.0, z: 0.0"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+            <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.30303 0.0943396 0.69697 0.081761" name="Position2VolumeText">
+                <Property key="TextColour" value="1 1 1"/>
+                <Property key="Caption" value="x: 0.0, y: 0.0, z: 0.0"/>
+                <Property key="TextAlign" value="Center"/>
+            </Widget>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickButton1" position_real="0.876033 0.182022 0.114669 0.058427" name="AdditiveColorButton">
+            <Property key="Caption" value="Additive"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.755165 0.094382 0.114669 0.058427" name="FadeInVolumeButton">
+            <Property key="Caption" value="Fade in"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.873967 0.094382 0.114669 0.058427" name="FadeOutVolumeButton">
+            <Property key="Caption" value="Fade out"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Small"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0 0 0.354167 0.408333" align="Default" layer="Window" name="Root">
+        <Property key="Depth" value="1"/>
+        <Widget type="TextBox" skin="Kenshi_TextboxPaintedText" position_real="0.00735294 0.0102041 0.970588 0.0714286" align="HStretch Top" name="lbTitle">
+            <Property key="Caption" value="IMPORT GAME"/>
+            <Property key="TextAlign" value="Center"/>
+            <Property key="FontName" value="Kenshi_PaintedTextFont_Large"/>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_GenericTextBox" position_real="0.661765 0.0877551 0.326471 0.340816" align="Right Top">
+            <Widget type="Widget" skin="PanelEmpty" position_real="0.027027 0.0359281 0.945946 0.934132" align="Stretch" name="InfoPanel"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.666176 0.893878 0.147059 0.0816327" align="Left Bottom" name="ImportButton">
+            <Property key="Caption" value="IMPORT"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button2" position_real="0.698529 0.826531 0.257353 0.0653061" align="Left Bottom" name="AdvancedButton">
+            <Property key="Caption" value="ADVANCED OPTIONS"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.838235 0.893878 0.147059 0.0816327" align="Left Bottom" name="CancelButton">
+            <Property key="Caption" value="CANCEL"/>
+        </Widget>
+        <Widget type="MultiListBox" skin="Kenshi_MultiListBox" position_real="0.0102941 0.0897959 0.644118 0.891837" align="Stretch" name="GamesList"/>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.660294 0.428571 0.280882 0.0857143" align="Right Top" name="lbResetSquadPosition">
+            <Property key="Caption" value="Reset squad positions"/>
+            <Property key="TextAlign" value="Left VCenter"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.935294 0.428571 0.0514706 0.0714286" align="Right Top" name="ResetTickBox"/>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.660294 0.5 0.280882 0.0857143" align="Right Top" name="lbImportBuildings">
+            <Property key="Caption" value="Import Buildings"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.935294 0.510204 0.0514706 0.0714286" align="Right Top" name="BuildingsTickBox">
+            <Property key="StateSelected" value="true"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.660294 0.581633 0.280882 0.0857143" align="Right Top" name="lbImportResearch">
+            <Property key="Caption" value="Import Research"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.933824 0.591837 0.0514706 0.0714286" align="Right Top" name="ResearchTickBox">
+            <Property key="StateSelected" value="true"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.661765 0.663265 0.280882 0.0857143" name="lbImportNPC">
+            <Property key="Caption" value="Import Dead NPCs"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.933824 0.673469 0.0514706 0.0714286" name="NPCTickBox">
+            <Property key="StateSelected" value="true"/>
+        </Widget>
+        <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.661765 0.744898 0.279412 0.0816327" name="lbImportRelations">
+            <Property key="Caption" value="Import Relations"/>
+        </Widget>
+        <Widget type="Button" skin="Kenshi_TickBoxSkin" position_real="0.933824 0.744898 0.0514706 0.0714286" name="RelationsTickBox">
+            <Property key="StateSelected" value="true"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

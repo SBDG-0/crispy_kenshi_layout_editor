@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="Kenshi_GenericTextBoxFlatSmallSkin" position_real="0 0 0.0520833 0.0259259" layer="Back" name="Root">
+        <Property key="NeedMouse" value="true"/>
+        <Property key="Pointer" value="pick"/>
+        <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0 0 1 1" align="Stretch" name="ItemNameText">
+            <Property key="TextAlign" value="Center"/>
+            <Property key="NeedMouse" value="false"/>
+            <Property key="Caption" value="ITEM NAME"/>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

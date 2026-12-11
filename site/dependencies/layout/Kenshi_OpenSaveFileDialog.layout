@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Window" skin="Kenshi_WindowCX" position_real="0 0 0.294271 0.425926" align="Center" layer="Window" name="Root">
+        <Property key="MinSize" value="200 200"/>
+        <Widget type="EditBox" skin="Kenshi_EditBox" position_real="0.0268336 1 0.644007 0.0722892" align="HStretch Bottom" name="EditFileName"/>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.679785 0.913253 0.143113 0.0722892" align="Right Bottom" name="ButtonOpenSave"/>
+        <Widget type="ComboBox" skin="Kenshi_ComboBox" position_real="0.0268336 0.026506 0.830054 0.0795181" align="HStretch Top" name="CurrentFolder"/>
+        <Widget type="Button" skin="Kenshi_FloorArrowUpSkin" position_real="0.867621 0.026506 0.0930233 0.0795181" align="Right Top" name="ButtonUp"/>
+        <Widget type="Button" skin="Kenshi_Button1" position_real="0.831843 0.910843 0.143113 0.0722892" align="Right Bottom" name="ButtonCancel">
+            <Property key="Caption" value="CANCEL"/>
+        </Widget>
+        <Widget type="ListBox" skin="Kenshi_ListBoxEmpty" position_real="0.0178891 0.115663 0.974955 0.783133" name="ListFiles"/>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>

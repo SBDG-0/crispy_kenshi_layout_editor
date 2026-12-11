@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MyGUI type="Layout" version="3.2.0">
+    <Widget type="Widget" skin="PanelEmpty" position_real="0 0 1 1" align="Stretch" layer="Middle" name="Root">
+        <Property key="NeedMouse" value="true"/>
+        <Property key="NeedKey" value="true"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.338542 0.773148 0.0208333 0.0138889"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.638021 0.796296 0.0208333 0.0138889"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.549479 0.726852 0.0078125 0.0324074"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.565104 0.726852 0.0078125 0.0324074"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.338542 0.930556 0.0208333 0.0138889"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.486979 0.967593 0.0125 0.037037"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.653646 0.712963 0.0078125 0.291667" name="ConnectBarBig1"/>
+        <Widget type="Widget" skin="Kenshi_ConnectBarSkin" position_real="0.335938 0.717593 0.0078125 0.291667" name="ConnectBarBig2"/>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0.354167 0.75 0.289063 0.251852" name="PlayerPanel">
+            <Widget type="ImageBox" skin="ImageBox" position_real="0.045045 0.0367647 0.230631 0.470588" align="Left Top" name="PlayerPortrait"/>
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.288288 0.0183824 0.306306 0.147059" align="Left Top" name="PlayerName">
+                <Property key="Caption" value="PlayerName"/>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBox" position_real="0.288288 0.165441 0.677477 0.797794" align="Stretch">
+                <Widget type="ScrollView" skin="Kenshi_ScrollViewEmpty" position_real="0.0398936 0.0691244 0.920213 0.861751" align="Stretch" name="PlayerDialog">
+                    <Property key="VisibleHScroll" value="false"/>
+                    <Property key="CanvasSize" value="346 165"/>
+                    <Property key="CanvasAlign" value="Left Top"/>
+                </Widget>
+            </Widget>
+            <Widget type="Widget" skin="Kenshi_GenericTextBoxFlatSkin" position_real="0.027027 0.533088 0.27027 0.121324" align="Stretch">
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0533333 0.181818 0.886667 0.606061" name="MoneyLabelText">
+                    <Property key="Caption" value="Money:"/>
+                </Widget>
+                <Widget type="TextBox" skin="Kenshi_TextboxStandardText" position_real="0.0533333 0.181818 0.873333 0.606061" name="MoneyAmountText">
+                    <Property key="Caption" value="c. 100.000"/>
+                    <Property key="TextAlign" value="Right VCenter"/>
+                </Widget>
+            </Widget>
+        </Widget>
+        <Widget type="Widget" skin="Kenshi_FloatingPanelSkin" position_real="0.25 0.601852 0.484375 0.138889" name="NpcPanel">
+            <Widget type="TextBox" skin="Kenshi_GenericTextBoxFlat" position_real="0.172043 0.0333333 0.322581 0.266667" align="Left Top" name="NpcName">
+                <Property key="Caption" value="NpcName"/>
+            </Widget>
+            <Widget type="ImageBox" skin="ImageBox" position_real="0.0268817 0.0666667 0.137634 0.853333" align="Left Top" name="NpcPortrait"/>
+            <Widget type="Widget" skin="Kenshi_GenericTextBox" position_real="0.172043 0.3 0.807527 0.633333" align="Stretch">
+                <Widget type="EditBox" skin="Kenshi_EditBoxStrechEmpty" position_real="0.0199734 0.157895 0.960053 0.684211" align="Stretch" name="NpcDialog">
+                    <Property key="Static" value="true"/>
+                    <Property key="MultiLine" value="true"/>
+                    <Property key="WordWrap" value="true"/>
+                </Widget>
+            </Widget>
+        </Widget>
+    </Widget>
+    <CodeGeneratorSettings/>
+</MyGUI>
