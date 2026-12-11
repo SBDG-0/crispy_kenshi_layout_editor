@@ -6,5 +6,6 @@ Thumbs.db
 dist/
 *.zip
 .vscode/
-AGENTS.md
-GITHUB_PAGES_SETUP.md
+
+/AGENTS.md
+/GITHUB_PAGES_SETUP.md
