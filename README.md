@@ -19,7 +19,7 @@ A browser editor for Kenshi UI modders. Preview `.layout` files, move and resize
 
 ## Use locally
 
-Open [the editor](site/Kenshi_UI_Layout_Editor_0.2.9.6.html) in desktop Chrome or Edge. Keep its `dependencies` folder beside it. Add a layout folder or open a file; save after reviewing your changes.
+Open [the editor](site/Kenshi_UI_Layout_Editor.html) in desktop Chrome or Edge. Keep its `dependencies` folder beside it. Add a layout folder or open a file; save after reviewing your changes.
 
 Alt + wheel zooms by 5%; Shift gives finer canvas movement; Alt while resizing preserves the aspect ratio. The inspector includes the full shortcut list.
 

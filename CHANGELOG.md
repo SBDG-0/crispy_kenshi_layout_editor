@@ -19,6 +19,6 @@
 
 Validation: `python scripts/validate.py` and `node scripts/check-syntax.cjs` passed. Chrome integration checks passed for skin and source geometry, independent offsets, numeric resizing, duplicate/delete history, selection paths, change review, document switching, template widgets, font XML and saving through an in-memory native file handle. Native pointer dragging of the existing move and resize handles also updated the selected State XML correctly. Real OS save-picker interaction and in-game behavior were not tested.
 
-Copy to your official repository: `site/Kenshi_UI_Layout_Editor_0.2.9.6.html`, `site/index.html`, `site/changelog.md`, and `README.md`. The HTML includes all new application code; dependency files are unchanged. The additional files in `scripts/` provide the reproducible upgrade source and browser integration checks.
+Copy to your official repository: `site/Kenshi_UI_Layout_Editor.html`, `site/index.html`, `site/changelog.md`, and `README.md`. The HTML includes all new application code; dependency files are unchanged. The additional files in `scripts/` provide the reproducible upgrade source and browser integration checks.
 
 Resource previews approximate MyGUI. Fonts and resources without widget geometry remain editable through the hierarchy and XML editor. Texture pixels are unchanged; this edits their XML definitions.
