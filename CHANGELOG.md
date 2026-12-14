@@ -2,6 +2,8 @@
 
 ## 0.2.9.6 — 2026-12-14
 
+- Add **Center selection** for the preview and **Center region** for the atlas, keeping the current zoom. Restore a hidden canvas when centering it.
+- Match atlas move/resize handles to the regular canvas, including their icons, square size, outside placement, and shared **Small handles** checkbox. Add enough atlas padding to center regions near image edges.
 - Add two side-by-side canvases: the existing element preview and the full texture atlas. Selecting a layout or template widget resolves its referenced skin and highlights the texture source regions.
 - Add a draggable divider between the canvases. Drag to either edge to hide one canvas; double-click the divider to restore both. Arrow keys adjust the split, Home/End collapse, and Enter restores both. Remember the split between sessions.
 - Match the canvas divider to the inspector divider: 7-pixel width, dark background, subtle borders, and accent highlight on hover, focus and drag.
@@ -24,6 +26,6 @@
 
 Validation: `python scripts/validate.py` and `node scripts/check-syntax.cjs` passed. Chrome integration checks passed for skin and source geometry, independent offsets, numeric resizing, duplicate/delete history, selection paths, change review, document switching, template widgets, font XML and saving through an in-memory native file handle. Additional checks passed for automatically loading the owning skin from a template, source edits without changing template geometry or switching documents, source undo/redo, duplicate resource-name ownership, divider collapse/restore, and matching divider width/colors. Native pointer dragging verified source movement/resizing and divider collapse; double-click restored both canvases, and Ctrl+Z reversed a source drag. Real OS save-picker interaction and in-game behavior were not tested.
 
-Copy the updated `site/Kenshi_UI_Layout_Editor.html` and `site/changelog.md` beside your existing dependencies. Updating `site/index.html` is optional if you want its redirect to select this version; `README.md` contains updated usage instructions. The HTML includes all new application code; dependency files are unchanged. The additional files in `scripts/` provide the reproducible upgrade source and browser integration checks.
+Copy the updated HTML as `Kenshi_UI_Layout_Editor.html` and copy `changelog.md` beside your existing dependencies. Keep the official repository's `Kenshi_UI_Layout_Editor.html` filename so its links and GitHub Actions continue to work. `README.md` contains updated usage instructions. The HTML includes all new application code; dependency files are unchanged. The additional files in `scripts/` provide the reproducible upgrade source and browser integration checks.
 
 Resource previews approximate MyGUI. Fonts and resources without widget geometry remain editable through the hierarchy and XML editor. Texture pixels are unchanged; this edits their XML definitions.

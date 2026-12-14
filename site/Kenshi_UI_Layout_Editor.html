@@ -79,7 +79,12 @@ body:has(#minimalHandles:checked) #canvasResize{right:-14px}
 #atlasWrap{position:relative;margin:60px}
 #atlasImage{display:block;position:absolute;inset:0;image-rendering:pixelated;touch-action:none}
 #atlasRegion{position:absolute;border:1px solid #f3cb78;cursor:move;touch-action:none;box-shadow:0 0 0 1px #1119}
-#atlasResize{position:absolute;width:10px;height:10px;min-height:10px;min-width:10px;right:-14px;bottom:-1px;padding:0;border:1px solid #f3cb78;border-radius:0;cursor:nwse-resize;background:#1a222b}
+#atlasMove,#atlasResize{position:absolute;width:18px;height:18px;min-height:18px;min-width:18px;padding:0;border:1px solid #f3cb78;border-radius:0;background:#1a222b;color:#f3cb78;font:14px/16px system-ui;touch-action:none}
+#atlasMove{left:-22px;top:-1px;cursor:move}
+#atlasResize{right:-22px;bottom:-1px;cursor:nwse-resize}
+body:has(#minimalHandles:checked) #atlasMove,body:has(#minimalHandles:checked) #atlasResize{width:10px;height:10px;min-width:10px;min-height:10px;font:8px/8px system-ui}
+body:has(#minimalHandles:checked) #atlasMove{left:-14px}
+body:has(#minimalHandles:checked) #atlasResize{right:-14px}
 #atlasFields{padding:9px;border-top:1px solid #343c47}
 #atlasFields .transformFields{grid-template-columns:1fr 1fr}
 #atlasMessage{font-size:11px;white-space:pre-wrap;color:#d9b677}
@@ -805,6 +810,19 @@ $('view').before(canvasWorkspace);canvasWorkspace.append($('view'));
 const atlasPane=document.createElement('section');atlasPane.id='atlasWorkspace';atlasPane.setAttribute('aria-label','Texture atlas canvas');
 atlasPane.innerHTML=`<div id="atlasToolbar"><strong>Texture atlas</strong><p id="atlasInfo">Select a widget or skin to see its texture regions.</p><select id="atlasPart" aria-label="Skin piece"></select><select id="atlasState" aria-label="Skin state"></select><label>Zoom <select id="atlasZoom"><option value="fit">Fit</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option></select></label></div><div id="atlasScroll"><div id="atlasWrap"><canvas id="atlasImage"></canvas><div id="atlasRegion" hidden><button id="atlasResize" aria-label="Resize texture source region" title="Drag to resize the texture source region"></button></div></div></div><div id="atlasFields"><div class="transformFields"><label>X <input id="atlasX" type="number" step="1" aria-label="Texture source X"></label><label>Y <input id="atlasY" type="number" step="1" aria-label="Texture source Y"></label><label>W <input id="atlasW" type="number" min="1" step="1" aria-label="Texture source width"></label><label>H <input id="atlasH" type="number" min="1" step="1" aria-label="Texture source height"></label></div><div class="editorActions"><button id="atlasApply">Apply region</button><button id="atlasOpen">Open skin XML</button><button id="atlasUndo">Undo source</button><button id="atlasRedo">Redo source</button></div><p id="atlasMessage">Drag the highlighted region or edit X, Y, W and H. Changes belong to the skin XML.</p></div>`;
 canvasWorkspace.append(atlasPane);
+const atlasMove=document.createElement('button');atlasMove.id='atlasMove';atlasMove.textContent=$('canvasMove').textContent;atlasMove.title='Drag to move the texture source region';atlasMove.setAttribute('aria-label','Move texture source region');$('atlasRegion').prepend(atlasMove);
+$('atlasResize').textContent=$('canvasResize').textContent;
+const centerPreviewButton=document.createElement('button');centerPreviewButton.id='centerPreview';centerPreviewButton.textContent='Center selection';centerPreviewButton.title='Center the preview canvas on the selected element';$('zoom').closest('label').after(centerPreviewButton);
+const centerAtlasButton=document.createElement('button');centerAtlasButton.id='centerAtlas';centerAtlasButton.textContent='Center region';centerAtlasButton.title='Center the atlas canvas on the highlighted texture region';$('atlasToolbar').append(centerAtlasButton);
+function centerInCanvas(view,rect){const bounds=view.getBoundingClientRect();view.scrollLeft+=rect.left+rect.width/2-bounds.left-view.clientLeft-view.clientWidth/2;view.scrollTop+=rect.top+rect.height/2-bounds.top-view.clientTop-view.clientHeight/2}
+centerPreviewButton.onclick=()=>{
+ if($('view').hidden)setCanvasSplit(50);
+ let metas=selectedWidgets().map(n=>canvasNodes.get(n)).filter(Boolean);
+ if(!metas.length&&selectedXml?.tagName==='Resource')metas=[...canvasNodes.values()];
+ if(!metas.length){status('Select an element to center the preview.');return}
+ const r=unionRects(metas.map(m=>{const b=m.el.getBoundingClientRect();return[b.left,b.top,b.width,b.height]}));centerInCanvas($('view'),{left:r[0],top:r[1],width:r[2],height:r[3]});updateCanvasSelection();saveUiSettings();
+};
+centerAtlasButton.onclick=()=>{if(!atlasContext)return;if(atlasPane.hidden)setCanvasSplit(50);drawAtlas();centerInCanvas($('atlasScroll'),$('atlasRegion').getBoundingClientRect())};
 $('atlasScroll').tabIndex=0;$('atlasScroll').setAttribute('aria-label','Atlas canvas; Alt-drag to pan, Ctrl Z to undo source edits');
 const canvasDivider=document.createElement('div');canvasDivider.id='canvasDivider';canvasDivider.tabIndex=0;canvasDivider.setAttribute('role','separator');canvasDivider.setAttribute('aria-orientation','vertical');canvasDivider.setAttribute('aria-label','Resize preview and atlas canvases');canvasDivider.setAttribute('aria-valuemin','0');canvasDivider.setAttribute('aria-valuemax','100');canvasDivider.title='Drag to resize; drag to an edge to hide either canvas. Double-click to restore both. Arrow keys resize; Home/End collapse.';atlasPane.before(canvasDivider);
 let canvasPreviewPercent=54;
@@ -856,6 +874,9 @@ function drawAtlas(rectOverride=null){
  const z=$('atlasZoom').value==='fit'?Math.max(.05,(scroll.clientWidth-120)/image.naturalWidth):Number($('atlasZoom').value);ctx.scale=z;
  c.width=image.naturalWidth;c.height=image.naturalHeight;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';
  const wrap=$('atlasWrap');wrap.style.width=c.width*z+'px';wrap.style.height=c.height*z+'px';
+ const previousX=parseFloat(wrap.style.marginLeft)||60,previousY=parseFloat(wrap.style.marginTop)||60;
+ const marginX=Math.max(60,Math.round(scroll.clientWidth/2)),marginY=Math.max(60,Math.round(scroll.clientHeight/2));
+ wrap.style.margin=marginY+'px '+marginX+'px';scroll.scrollLeft+=marginX-previousX;scroll.scrollTop+=marginY-previousY;
  const g=c.getContext('2d');g.drawImage(image,0,0);
  for(const {basis}of atlasEditableParts(skin)){
   const s=kids(basis,'State').find(n=>n.getAttribute('name')===state.getAttribute('name'));if(!s)continue;
@@ -955,7 +976,7 @@ $('atlasScroll').addEventListener('pointerdown',e=>{
  $('atlasScroll').focus({preventScroll:true});
  const target=$('atlasScroll');
  if(e.altKey){e.preventDefault();atlasGesture={id:e.pointerId,mode:'pan',x:e.clientX,y:e.clientY,left:target.scrollLeft,top:target.scrollTop};target.setPointerCapture(e.pointerId);target.style.cursor='grabbing';return}
- if(e.target!==$('atlasRegion')&&e.target!==$('atlasResize')){
+ if(e.target!==$('atlasRegion')&&e.target!==$('atlasResize')&&e.target!==$('atlasMove')){
   const p=atlasPoint(e),parts=atlasEditableParts(atlasContext.skin);
   for(const {basis,index}of [...parts].reverse()){
    const state=kids(basis,'State').find(s=>s.getAttribute('name')===atlasStateName);if(!state)continue;const r=nums(state.getAttribute('offset'));
