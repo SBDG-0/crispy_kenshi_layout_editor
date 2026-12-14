@@ -66,6 +66,23 @@ body:has(#minimalHandles:checked) #canvasResize{width:10px;height:10px;min-width
 body:has(#minimalHandles:checked) #canvasMove{left:-14px}
 body:has(#minimalHandles:checked) #canvasResize{right:-14px}
 #view.handPanning,#view.handPanning *{cursor:grabbing!important;user-select:none!important}
+#canvasWorkspace{display:flex;min-width:0;min-height:0;overflow:hidden}
+#canvasWorkspace>#view{flex:1;min-width:0;min-height:0}
+#canvasDivider{flex:0 0 7px;cursor:col-resize;touch-action:none;outline-offset:-2px;background:#12171d;border-left:1px solid #303844;border-right:1px solid #303844}
+#canvasDivider:hover,#canvasDivider:focus,#canvasDivider.dragging{background:var(--accent)}
+#atlasWorkspace{display:flex;flex-direction:column;flex:0 0 46%;min-width:0;min-height:0;background:#171d24}
+#atlasToolbar{padding:9px;display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #343c47}
+#atlasToolbar strong,#atlasInfo{flex-basis:100%;overflow-wrap:anywhere}
+#atlasToolbar select{min-width:0;max-width:100%}
+#atlasInfo{font-size:10px;color:#99a5b4;margin:0}
+#atlasScroll{flex:1;min-height:80px;overflow:auto;background-color:#12171c;background-image:radial-gradient(#303943 1px,transparent 1px);background-size:16px 16px;touch-action:none}
+#atlasWrap{position:relative;margin:60px}
+#atlasImage{display:block;position:absolute;inset:0;image-rendering:pixelated;touch-action:none}
+#atlasRegion{position:absolute;border:1px solid #f3cb78;cursor:move;touch-action:none;box-shadow:0 0 0 1px #1119}
+#atlasResize{position:absolute;width:10px;height:10px;min-height:10px;min-width:10px;right:-14px;bottom:-1px;padding:0;border:1px solid #f3cb78;border-radius:0;cursor:nwse-resize;background:#1a222b}
+#atlasFields{padding:9px;border-top:1px solid #343c47}
+#atlasFields .transformFields{grid-template-columns:1fr 1fr}
+#atlasMessage{font-size:11px;white-space:pre-wrap;color:#d9b677}
 </style>
 <header><div class="toolbarRow"><div class="brand"><img class="brandMark" src="kenshi_icon.ico" alt="" aria-hidden="true"><h1>Kenshi UI Editor <small>v0.2.9.6 · layout & resource workspace</small></h1></div><div class="toolGroup"><label>Dependencies <select id="dependencies"><option value="builtin">Bundled (dependencies)</option></select></label><button id="open" title="Link the folder containing this HTML and dependencies_* folders">Link dependencies</button><button id="scanDependencies" title="Discover new dependencies_* folders">Rescan</button><button id="layoutFolder" title="Add a mod folder. Several folders can be open at once; pick one in the layout filter.">Add UI folder</button><button id="single">Open file</button><button id="reload">Reload</button><button id="reconnectWorkspace" hidden>Reconnect last session</button></div><a class="topRightLogo" href="https://lofigames.com/" target="_blank" rel="noopener noreferrer" title="Kenshi website"><img src="kenshi_logo.png" alt="Kenshi"></a></div><div class="toolbarRow canvasToolbar"><div class="toolGroup"><span class="groupLabel">Canvas</span><label><input id="canvasEdit" type="checkbox" checked>Edit canvas</label><label><input id="snapGrid" type="checkbox" checked>Snap <input id="gridPixels" type="number" min="1" max="1000" step="1" value="8" title="Grid spacing in layout pixels">px</label><button id="canvasUndo" disabled title="Undo transform (Ctrl+Z)">↶</button><button id="canvasRedo" disabled title="Redo transform (Ctrl+Y)">↷</button><label><input id="auto" type="checkbox">Auto reload (1s)</label></div><div class="toolGroup"><span class="groupLabel">Viewport</span><select id="viewportPreset" aria-label="Viewport size presets"><option value="">Size presets…</option><option value="1920x1080">1920 × 1080</option><option value="2560x1080">2560 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3440x1440">3440 × 1440</option><option value="3840x2160">3840 × 2160</option></select><label class="viewportSize">W <input id="width" type="number" value="1920" min="100" max="10000"></label><label class="viewportSize">H <input id="height" type="number" value="1080" min="100" max="10000"></label><label>Zoom <select id="zoom" title="Alt + wheel: 5 percentage points per step; Alt + Ctrl + wheel: 25"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select></label></div><div class="toolGroup"><span class="groupLabel">Display</span><label><input id="outlines" type="checkbox" checked>Outlines</label><label><input id="hidden" type="checkbox">Show hidden</label><label title="Use compact move and resize handles outside the selection outline"><input id="minimalHandles" type="checkbox">Small handles</label></div></div></header>
 <div id="status" role="status">Loading bundled UI dependencies…</div>
@@ -750,7 +767,8 @@ $('xmlEditor').setAttribute('aria-label','Selected MyGUI element XML');
 const fitWithCanvasGutter=fit;
 fit=function(){
  const view=$('view');
- view.style.padding=Math.max(80,Math.round(view.clientHeight/2))+'px '+Math.max(80,Math.round(view.clientWidth/2))+'px';
+ view.style.padding='20px';
+ $('wrap').style.margin=Math.max(80,Math.round(view.clientHeight/2))+'px '+Math.max(80,Math.round(view.clientWidth/2))+'px';
  return fitWithCanvasGutter();
 };
 fit();
@@ -780,6 +798,194 @@ function finishCanvasPan(e){
 for(const event of ['pointerup','pointercancel','lostpointercapture'])panView.addEventListener(event,finishCanvasPan,true);
 panView.addEventListener('click',e=>{if(e.altKey){e.preventDefault();e.stopImmediatePropagation()}},true);
 $('helpPanel').insertAdjacentHTML('beforeend','<p class="muted">Alt + left-drag pans the canvas. Alt + wheel zooms by 5 percentage points; Alt + Ctrl + wheel zooms faster, by 25 percentage points.</p>');
+
+// A second canvas edits texture source rectangles in their owning skin document.
+const canvasWorkspace=document.createElement('div');canvasWorkspace.id='canvasWorkspace';
+$('view').before(canvasWorkspace);canvasWorkspace.append($('view'));
+const atlasPane=document.createElement('section');atlasPane.id='atlasWorkspace';atlasPane.setAttribute('aria-label','Texture atlas canvas');
+atlasPane.innerHTML=`<div id="atlasToolbar"><strong>Texture atlas</strong><p id="atlasInfo">Select a widget or skin to see its texture regions.</p><select id="atlasPart" aria-label="Skin piece"></select><select id="atlasState" aria-label="Skin state"></select><label>Zoom <select id="atlasZoom"><option value="fit">Fit</option><option value="0.5">50%</option><option value="1">100%</option><option value="2">200%</option><option value="4">400%</option></select></label></div><div id="atlasScroll"><div id="atlasWrap"><canvas id="atlasImage"></canvas><div id="atlasRegion" hidden><button id="atlasResize" aria-label="Resize texture source region" title="Drag to resize the texture source region"></button></div></div></div><div id="atlasFields"><div class="transformFields"><label>X <input id="atlasX" type="number" step="1" aria-label="Texture source X"></label><label>Y <input id="atlasY" type="number" step="1" aria-label="Texture source Y"></label><label>W <input id="atlasW" type="number" min="1" step="1" aria-label="Texture source width"></label><label>H <input id="atlasH" type="number" min="1" step="1" aria-label="Texture source height"></label></div><div class="editorActions"><button id="atlasApply">Apply region</button><button id="atlasOpen">Open skin XML</button><button id="atlasUndo">Undo source</button><button id="atlasRedo">Redo source</button></div><p id="atlasMessage">Drag the highlighted region or edit X, Y, W and H. Changes belong to the skin XML.</p></div>`;
+canvasWorkspace.append(atlasPane);
+$('atlasScroll').tabIndex=0;$('atlasScroll').setAttribute('aria-label','Atlas canvas; Alt-drag to pan, Ctrl Z to undo source edits');
+const canvasDivider=document.createElement('div');canvasDivider.id='canvasDivider';canvasDivider.tabIndex=0;canvasDivider.setAttribute('role','separator');canvasDivider.setAttribute('aria-orientation','vertical');canvasDivider.setAttribute('aria-label','Resize preview and atlas canvases');canvasDivider.setAttribute('aria-valuemin','0');canvasDivider.setAttribute('aria-valuemax','100');canvasDivider.title='Drag to resize; drag to an edge to hide either canvas. Double-click to restore both. Arrow keys resize; Home/End collapse.';atlasPane.before(canvasDivider);
+let canvasPreviewPercent=54;
+try{const stored=localStorage.getItem('kenshi-canvas-split');if(stored!==null&&Number.isFinite(Number(stored)))canvasPreviewPercent=Math.max(0,Math.min(100,Number(stored)))}catch{}
+function setCanvasSplit(percent,persist=true){
+ canvasPreviewPercent=Math.max(0,Math.min(100,percent));
+ $('view').hidden=canvasPreviewPercent===0;atlasPane.hidden=canvasPreviewPercent===100;
+ atlasPane.style.flexBasis=canvasPreviewPercent===0?'calc(100% - 7px)':`calc((100% - 7px) * ${(100-canvasPreviewPercent)/100})`;
+ canvasDivider.setAttribute('aria-valuenow',String(Math.round(canvasPreviewPercent)));
+ canvasDivider.setAttribute('aria-valuetext',canvasPreviewPercent===0?'Atlas only':canvasPreviewPercent===100?'Preview only':Math.round(canvasPreviewPercent)+'% preview');
+ if(persist)try{localStorage.setItem('kenshi-canvas-split',String(canvasPreviewPercent))}catch{}
+ fit();refreshAtlas();
+}
+canvasDivider.onpointerdown=e=>{if(e.button!==0||canvasGesture||atlasGesture)return;e.preventDefault();canvasDivider.setPointerCapture(e.pointerId);canvasDivider.classList.add('dragging')};
+canvasDivider.onpointermove=e=>{if(!canvasDivider.hasPointerCapture(e.pointerId))return;const r=canvasWorkspace.getBoundingClientRect(),width=Math.max(1,r.width-7),x=Math.max(0,Math.min(width,e.clientX-r.left-3.5));setCanvasSplit(x<30?0:width-x<30?100:x/width*100)};
+function stopCanvasDivider(e){if(canvasDivider.hasPointerCapture(e.pointerId))canvasDivider.releasePointerCapture(e.pointerId);canvasDivider.classList.remove('dragging')}
+canvasDivider.onpointerup=stopCanvasDivider;canvasDivider.onpointercancel=stopCanvasDivider;
+canvasDivider.ondblclick=()=>setCanvasSplit(50);
+canvasDivider.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End','Enter'].includes(e.key))return;e.preventDefault();setCanvasSplit(e.key==='Home'?0:e.key==='End'?100:e.key==='Enter'?50:canvasPreviewPercent+(e.key==='ArrowLeft'?-5:5))};
+let atlasContext=null,atlasGesture=null,atlasWriting=false,atlasPartIndex=0,atlasStateName='normal',atlasSkinKey='',atlasLastSelection=null;
+function atlasSkinForSelection(){
+ const n=selectedXml;if(!n)return null;
+ const resource=owningResource(n);
+ if(resource?.getAttribute('type')==='ResourceSkin')return resource;
+ const widget=n.tagName==='Widget'?n:n.querySelector?.('Widget');
+ function texturedSkin(w,seen=new Set()){
+  const name=w.getAttribute('skin'),skin=skinFor(name);
+  if(skin?.getAttribute('texture')&&atlasEditableParts(skin).length)return skin;
+  for(const child of kids(w,'Widget')){const found=texturedSkin(child,new Set(seen));if(found)return found}
+  if(name&&!seen.has(name)){seen.add(name);const root=templateRoot(name);if(root){const found=texturedSkin(root,seen);if(found)return found}}
+  return null;
+ }
+ return widget?texturedSkin(widget):null;
+}
+function atlasEntryFor(doc){return [...loadedDocuments.values()].find(e=>e.doc===doc)||null}
+function atlasOwnerPath(skin){
+ const openEntry=atlasEntryFor(skin.ownerDocument);if(openEntry)return openEntry.path;
+ const owner=resourceOwners.get('ResourceSkin|'+skin.getAttribute('name'));
+ if(!owner)return null;
+ const alias='bundled/'+owner.replace(/^linked\//,'');
+ if(bundledLayouts.has(alias)&&(!handles.has(owner)||handles.get(owner)===bundledLayouts.get(alias)))return alias;
+ return handles.has(owner)?owner:null;
+}
+function atlasEditableParts(skin){return kids(skin,'BasisSkin').map((basis,index)=>({basis,index})).filter(({basis})=>kids(basis,'State').some(s=>nums(s.getAttribute('offset')).length===4))}
+function atlasScale(){return atlasContext?.scale||1}
+function drawAtlas(rectOverride=null){
+ const ctx=atlasContext;if(!ctx)return;
+ const {image,skin,state}=ctx,c=$('atlasImage'),scroll=$('atlasScroll');
+ const z=$('atlasZoom').value==='fit'?Math.max(.05,(scroll.clientWidth-120)/image.naturalWidth):Number($('atlasZoom').value);ctx.scale=z;
+ c.width=image.naturalWidth;c.height=image.naturalHeight;c.style.width=c.width*z+'px';c.style.height=c.height*z+'px';
+ const wrap=$('atlasWrap');wrap.style.width=c.width*z+'px';wrap.style.height=c.height*z+'px';
+ const g=c.getContext('2d');g.drawImage(image,0,0);
+ for(const {basis}of atlasEditableParts(skin)){
+  const s=kids(basis,'State').find(n=>n.getAttribute('name')===state.getAttribute('name'));if(!s)continue;
+  const r=s===state&&rectOverride?rectOverride:nums(s.getAttribute('offset'));if(r.length!==4)continue;
+  g.strokeStyle=s===state?'#f3cb78':'#62e5ee';g.lineWidth=1/z;g.strokeRect(...r);
+ }
+ const r=rectOverride||nums(state.getAttribute('offset')),box=$('atlasRegion');box.hidden=false;
+ box.style.left=r[0]*z+'px';box.style.top=r[1]*z+'px';box.style.width=r[2]*z+'px';box.style.height=r[3]*z+'px';
+ if(rectOverride)for(const[id,i]of [['atlasX',0],['atlasY',1],['atlasW',2],['atlasH',3]])$(id).value=r[i];
+}
+function refreshAtlas(){
+ if(atlasGesture||atlasWriting)return;
+ let skin=atlasSkinForSelection();
+ // Prefer the editable open copy over the resource-loader's parsed copy.
+ if(skin&&!atlasEntryFor(skin.ownerDocument)){const path=atlasOwnerPath(skin),entry=[...loadedDocuments.values()].find(e=>e.path===path);const copy=entry&&kids(entry.doc.documentElement,'Resource').find(r=>r.getAttribute('name')===skin.getAttribute('name'));if(copy)skin=copy}
+ const image=skin&&images.get(skin.getAttribute('texture')),parts=skin?atlasEditableParts(skin):[];
+ const available=!!image&&parts.length>0;
+ for(const id of ['atlasPart','atlasState','atlasX','atlasY','atlasW','atlasH','atlasApply','atlasOpen'])$(id).disabled=!available;
+ if(!available){atlasContext=null;$('atlasRegion').hidden=true;$('atlasImage').width=0;$('atlasImage').height=0;$('atlasWrap').style.width='0px';$('atlasWrap').style.height='0px';$('atlasInfo').textContent=skin?'No supported texture regions available for this skin.':'Select a widget, template or skin to inspect its texture.';for(const id of ['atlasUndo','atlasRedo'])$(id).disabled=true;return}
+ const key=skin.getAttribute('name')+'|'+(atlasOwnerPath(skin)||'');
+ if(key!==atlasSkinKey){atlasPartIndex=parts[0].index;atlasStateName='normal';atlasSkinKey=key}
+ const selectedBasis=selectedXml?.tagName==='State'?selectedXml.parentElement:selectedXml?.tagName==='BasisSkin'?selectedXml:null;
+ if(selectedXml!==atlasLastSelection&&selectedBasis&&owningResource(selectedBasis)?.getAttribute('name')===skin.getAttribute('name')){
+  atlasPartIndex=kids(owningResource(selectedBasis),'BasisSkin').indexOf(selectedBasis);
+  if(selectedXml.tagName==='State')atlasStateName=selectedXml.getAttribute('name');
+ }
+ atlasLastSelection=selectedXml;
+ let part=parts.find(p=>p.index===atlasPartIndex)||parts[0];atlasPartIndex=part.index;
+ $('atlasPart').replaceChildren();for(const p of parts){const o=document.createElement('option');o.value=p.index;o.textContent='Piece '+(p.index+1)+' · '+p.basis.getAttribute('type');$('atlasPart').append(o)}$('atlasPart').value=String(part.index);
+ const states=kids(part.basis,'State').filter(s=>nums(s.getAttribute('offset')).length===4),state=states.find(s=>s.getAttribute('name')===atlasStateName)||states[0];atlasStateName=state.getAttribute('name');
+ $('atlasState').replaceChildren();for(const s of states){const o=document.createElement('option');o.value=s.getAttribute('name');o.textContent=s.getAttribute('name');$('atlasState').append(o)}$('atlasState').value=atlasStateName;
+ atlasContext={skin,image,state,basis:part.basis,index:part.index};
+ const entry=atlasEntryFor(skin.ownerDocument),owner=entry?.path||atlasOwnerPath(skin)||'(source unavailable)';
+ $('atlasInfo').textContent=skin.getAttribute('name')+' · '+skin.getAttribute('texture')+'\n'+owner+(entry?.dirty?' · unsaved skin changes':'');
+ const r=nums(state.getAttribute('offset'));for(const[id,i]of [['atlasX',0],['atlasY',1],['atlasW',2],['atlasH',3]])$(id).value=r[i];
+ $('atlasUndo').disabled=!(entry?.undo?.length);$('atlasRedo').disabled=!(entry?.redo?.length);
+ drawAtlas();
+}
+async function ensureAtlasEntry(context){
+ const existing=atlasEntryFor(context.skin.ownerDocument);if(existing)return existing;
+ const path=atlasOwnerPath(context.skin);if(!path)throw Error('Open the owning skin XML or reconnect its dependencies first.');
+ const kind=bundledLayouts.has(path)?'bundled':'opened',id=documentKey(path,kind),loaded=loadedDocuments.get(id);if(loaded)return loaded;
+ const file=await fileAt(path);if(!file)throw Error('Skin source file is unavailable.');
+ const text=await file.text(),doc=parse(text,file.name),bom=new Uint8Array(await file.slice(0,3).arrayBuffer()).join()==='239,187,191';doc.kenshiFormat.bom=bom;doc.kenshiBom=bom;
+ const entry={id,path,name:file.name,kind,dependency:activeDependency,handle:kind==='opened'?handles.get(path):null,doc,loadedText:text,savedXml:serialize(doc),dirty:false,editorDirty:false,editorText:'',selectedXml:null,selectedName:'',selection:[],viewHidden:[],viewLocked:[],collapsed:[],undo:[],redo:[],signature:'',...(kind==='opened'?fileOwnership(path):{folderId:null,folder:null,folderLabel:'',relativePath:null})};
+ loadedDocuments.set(id,entry);updateLoadedOptions();return entry;
+}
+function atlasStateInEntry(entry,context){
+ const skin=kids(entry.doc.documentElement,'Resource').find(r=>r.getAttribute('type')==='ResourceSkin'&&r.getAttribute('name')===context.skin.getAttribute('name'));
+ const basis=skin&&kids(skin,'BasisSkin')[context.index],state=basis&&kids(basis,'State').find(s=>s.getAttribute('name')===context.state.getAttribute('name'));
+ if(!state)throw Error('The selected source region changed. Select the element again.');return state;
+}
+async function commitAtlasRect(rect){
+ if(!atlasContext||atlasWriting||busy||saving||profileBusy||canvasGesture)return;
+ const context=atlasContext,r=rect.map(Math.round),img=context.image;
+ if(r.some(v=>!Number.isFinite(v))||r[0]<0||r[1]<0||r[2]<1||r[3]<1||r[0]+r[2]>img.naturalWidth||r[1]+r[3]>img.naturalHeight){$('atlasMessage').textContent='Use a positive rectangle within the texture image.';refreshAtlas();return}
+ atlasWriting=true;
+ try{
+  const entry=await ensureAtlasEntry(context);if(entry.editorDirty||(entry.doc===currentDoc&&editorDirty))throw Error('Apply or reset unapplied XML text in '+entry.name+' first.');
+  const state=atlasStateInEntry(entry,context),before=state.getAttribute('offset'),after=r.join(' ');if(before===after)return;
+  if(entry.doc===currentDoc){
+   state.setAttribute('offset',after);canvasUndo.push({changes:[{xml:state,attribute:'offset',before,after}],label:'Atlas source region'});canvasRedo=[];dirty=serialize()!==savedXml;
+   render(currentDoc);if(selectedXml===state)syncCanvasEditor();cacheCurrentDocument();updateCanvasHistoryButtons();
+  }else{
+   state.setAttribute('offset',after);entry.undo.push({changes:[{xml:state,attribute:'offset',before,after}],label:'Atlas source region'});entry.redo=[];entry.dirty=serialize(entry.doc)!==entry.savedXml;
+   entry.selectedXml=state;entry.selection=[state];entry.selectedName=context.skin.getAttribute('name')+'/'+state.getAttribute('name');entry.editorText=serialize(state);
+   overlayOpenResources(currentDoc);if(currentDoc)render(currentDoc);
+  }
+  updateLoadedOptions();scheduleDraftSave();$('atlasMessage').textContent='Changed '+entry.name+' · unsaved. Open skin XML to review and save it. Layout and template geometry is unchanged.';
+ }catch(e){$('atlasMessage').textContent=e.message}finally{atlasWriting=false;refreshAtlas()}
+}
+async function openAtlasSource(){
+ if(!atlasContext||atlasWriting||canvasGesture)return;
+ try{const ctx=atlasContext,entry=await ensureAtlasEntry(ctx),state=atlasStateInEntry(entry,ctx);if(await activateLoadedDocument(entry.id)){chooseWidget(state);setSidebarTab('widgets')}}catch(e){$('atlasMessage').textContent=e.message}
+}
+async function atlasHistory(redo){
+ if(!atlasContext||atlasWriting||busy||saving||canvasGesture)return;
+ const entry=atlasEntryFor(atlasContext.skin.ownerDocument);if(!entry)return;
+ if(entry.editorDirty){$('atlasMessage').textContent='Apply or reset the skin XML text before undoing.';return}
+ if(entry.doc===currentDoc){canvasHistory(redo);refreshAtlas();return}
+ const from=redo?entry.redo:entry.undo,to=redo?entry.undo:entry.redo,top=from.at(-1);
+ // Other structural operations are reviewed in the owning document.
+ if(!top)return;if(top.structs){$('atlasMessage').textContent='Open skin XML to undo this structural edit.';return}
+ if((top.changes||[]).some(c=>!entry.doc.documentElement.contains(c.xml))){$('atlasMessage').textContent='Open skin XML to inspect its history.';return}
+ from.pop();for(const c of top.changes||[]){const value=redo?c.after:c.before;if(value===null)c.xml.removeAttribute(c.attribute);else c.xml.setAttribute(c.attribute,value)}to.push(top);
+ entry.dirty=serialize(entry.doc)!==entry.savedXml;if(entry.selectedXml)entry.editorText=serialize(entry.selectedXml);overlayOpenResources(currentDoc);render(currentDoc);scheduleDraftSave();refreshAtlas();
+}
+$('atlasApply').onclick=()=>{const ids=['atlasX','atlasY','atlasW','atlasH'];if(ids.some(id=>!$(id).value.trim())){$('atlasMessage').textContent='Enter X, Y, width and height.';return}commitAtlasRect(ids.map(id=>Number($(id).value)))};
+$('atlasOpen').onclick=openAtlasSource;$('atlasUndo').onclick=()=>atlasHistory(false);$('atlasRedo').onclick=()=>atlasHistory(true);
+for(const id of ['atlasX','atlasY','atlasW','atlasH'])$(id).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('atlasApply').click()}};
+$('atlasPart').onchange=()=>{atlasPartIndex=Number($('atlasPart').value);refreshAtlas()};
+$('atlasState').onchange=()=>{atlasStateName=$('atlasState').value;refreshAtlas()};
+$('atlasZoom').onchange=()=>drawAtlas();
+function atlasPoint(e){const r=$('atlasImage').getBoundingClientRect(),z=atlasScale();return[(e.clientX-r.left)/z,(e.clientY-r.top)/z]}
+$('atlasScroll').addEventListener('pointerdown',e=>{
+ if(!atlasContext||atlasWriting||e.button!==0)return;
+ $('atlasScroll').focus({preventScroll:true});
+ const target=$('atlasScroll');
+ if(e.altKey){e.preventDefault();atlasGesture={id:e.pointerId,mode:'pan',x:e.clientX,y:e.clientY,left:target.scrollLeft,top:target.scrollTop};target.setPointerCapture(e.pointerId);target.style.cursor='grabbing';return}
+ if(e.target!==$('atlasRegion')&&e.target!==$('atlasResize')){
+  const p=atlasPoint(e),parts=atlasEditableParts(atlasContext.skin);
+  for(const {basis,index}of [...parts].reverse()){
+   const state=kids(basis,'State').find(s=>s.getAttribute('name')===atlasStateName);if(!state)continue;const r=nums(state.getAttribute('offset'));
+   if(p[0]>=r[0]&&p[1]>=r[1]&&p[0]<=r[0]+r[2]&&p[1]<=r[1]+r[3]){atlasPartIndex=index;refreshAtlas();break}
+  }return;
+ }
+ e.preventDefault();const p=atlasPoint(e);atlasGesture={id:e.pointerId,mode:e.target===$('atlasResize')?'resize':'move',point:p,rect:nums(atlasContext.state.getAttribute('offset')),next:null};target.setPointerCapture(e.pointerId);
+});
+$('atlasScroll').addEventListener('pointermove',e=>{
+ const g=atlasGesture;if(!g||e.pointerId!==g.id)return;e.preventDefault();const target=$('atlasScroll');
+ if(g.mode==='pan'){target.scrollLeft=g.left+g.x-e.clientX;target.scrollTop=g.top+g.y-e.clientY;return}
+ const p=atlasPoint(e),r=[...g.rect],dx=Math.round(p[0]-g.point[0]),dy=Math.round(p[1]-g.point[1]),img=atlasContext.image;
+ if(g.mode==='move'){r[0]=Math.max(0,Math.min(img.naturalWidth-r[2],r[0]+dx));r[1]=Math.max(0,Math.min(img.naturalHeight-r[3],r[1]+dy))}
+ else{r[2]=Math.max(1,Math.min(img.naturalWidth-r[0],r[2]+dx));r[3]=Math.max(1,Math.min(img.naturalHeight-r[1],r[3]+dy))}
+ g.next=r;drawAtlas(r);
+});
+function finishAtlasGesture(e,cancel=false){
+ const g=atlasGesture;if(!g||g.id!==e.pointerId)return;atlasGesture=null;const scroll=$('atlasScroll');scroll.style.cursor='';if(scroll.hasPointerCapture(e.pointerId))scroll.releasePointerCapture(e.pointerId);
+ if(!cancel&&g.next)commitAtlasRect(g.next);else refreshAtlas();
+}
+$('atlasScroll').addEventListener('pointerup',e=>finishAtlasGesture(e));$('atlasScroll').addEventListener('pointercancel',e=>finishAtlasGesture(e,true));$('atlasScroll').addEventListener('lostpointercapture',e=>finishAtlasGesture(e,true));
+$('atlasScroll').addEventListener('wheel',e=>{if(!e.altKey||!atlasContext)return;e.preventDefault();if(atlasGesture)return;const scroll=$('atlasScroll'),before=$('atlasImage').getBoundingClientRect(),z=atlasScale(),x=(e.clientX-before.left)/z,y=(e.clientY-before.top)/z,next=nextWheelZoom(z,e.deltaY,e.ctrlKey?25:5);let option=$('atlasWheelZoom');if(!option){option=document.createElement('option');option.id='atlasWheelZoom';$('atlasZoom').append(option)}option.value=next;option.textContent=Math.round(next*100)+'%';$('atlasZoom').value=String(next);drawAtlas();const after=$('atlasImage').getBoundingClientRect();scroll.scrollLeft+=after.left+x*next-e.clientX;scroll.scrollTop+=after.top+y*next-e.clientY},{passive:false});
+const refreshPanelsWithAtlas=refreshEditorPanels;refreshEditorPanels=function(){refreshPanelsWithAtlas();refreshAtlas()};
+new ResizeObserver(()=>{if(!atlasGesture)drawAtlas()}).observe($('atlasScroll'));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&atlasGesture){e.preventDefault();e.stopImmediatePropagation();finishAtlasGesture({pointerId:atlasGesture.id},true);return}
+ if(!e.target.closest?.('#atlasWorkspace')||e.target.closest?.('input,select,textarea'))return;
+ if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();e.stopImmediatePropagation();atlasHistory(e.key.toLowerCase()==='y'||e.shiftKey)}
+},true);
+setCanvasSplit(canvasPreviewPercent,false);
 
 initializeBundled().then(()=>restoreWorkspace(false)).then(checkDraftRecovery);
 </script></html>
