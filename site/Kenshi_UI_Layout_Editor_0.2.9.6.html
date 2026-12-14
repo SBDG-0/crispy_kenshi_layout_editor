@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kenshi_UI_Layout_Editor · v0.2.9.5</title>
+<title>Kenshi_UI_Layout_Editor · v0.2.9.6</title>
 <link rel="icon" type="image/ico" href="kenshi_icon.ico">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#171b20;color:#d9dfe6;font:13px system-ui}header{padding:14px 18px;background:#232931;border-bottom:1px solid #404851;display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font-size:17px;margin:0 12px 0 0}button,select,input{background:#303943;border:1px solid #56616d;color:#eef2f6;border-radius:4px;padding:7px}button{cursor:pointer}button:hover{background:#455361}input[type=number]{width:85px}label{display:inline-flex;align-items:center;gap:5px}main{display:grid;grid-template-columns:240px minmax(200px,1fr) 8px var(--inspector-width,440px);height:calc(100vh - 116px)}aside{padding:14px;overflow:auto;background:#20262d}#view{overflow:auto;padding:20px;background:radial-gradient(ellipse at center,#41433c,#242825)}#wrap{position:relative}#stage{position:absolute;transform-origin:top left;background:#54584c33;overflow:hidden;box-shadow:0 0 0 1px #728077}#stage canvas{position:absolute;inset:0;pointer-events:none}.widget{position:absolute;cursor:crosshair}.outlines .widget{outline:1px solid #57c9d344;outline-offset:-1px}.widget:hover{outline:1px solid #e8c67a;outline-offset:-1px}.widget.selected{outline:2px solid #f3cb78;outline-offset:-2px}.caption{position:absolute;inset:0;display:flex;align-items:center;pointer-events:none;overflow:hidden;white-space:pre;line-height:1.2}#files{display:flex;flex-direction:column;gap:3px}#files button{text-align:left;font-size:12px;overflow-wrap:anywhere}#files button.active{border-color:#e4bf70;color:#f5d894}#status{padding:8px 18px;background:#11161a;min-height:32px;white-space:pre-wrap}.muted{color:#a1acb8;line-height:1.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px Consolas,monospace}#search{width:100%;margin-bottom:12px}#error{color:#ffb6a4}summary{cursor:pointer}details{margin-top:16px}#pickFile{display:none}
@@ -56,12 +56,22 @@ details[open]>.treeRow>.treeExpand>.treeChevron{transform:rotate(90deg);margin:0
 .brandMark{display:block;width:auto;height:48px;object-fit:contain;flex-shrink:0}
 .topRightLogo{margin-left:auto;display:block}.topRightLogo img{height:48px;width:auto;display:block}
 
+/* Override general button minimums so handles remain square. */
+#canvasMove,#canvasResize{width:18px;height:18px;min-width:18px;min-height:18px;border-radius:0}
+#canvasMove{left:-22px;top:-1px}
+#canvasResize{right:-22px;bottom:-1px;top:auto}
+/* Compact handles stay outside the selection, independent of canvas zoom. */
+body:has(#minimalHandles:checked) #canvasMove,
+body:has(#minimalHandles:checked) #canvasResize{width:10px;height:10px;min-width:10px;min-height:10px;padding:0;font:8px/8px system-ui;border-radius:0}
+body:has(#minimalHandles:checked) #canvasMove{left:-14px}
+body:has(#minimalHandles:checked) #canvasResize{right:-14px}
+#view.handPanning,#view.handPanning *{cursor:grabbing!important;user-select:none!important}
 </style>
-<header><div class="toolbarRow"><div class="brand"><img class="brandMark" src="kenshi_icon.ico" alt="" aria-hidden="true"><h1>Kenshi UI Layout Editor <small>v0.2.9.5 · layout workspace</small></h1></div><div class="toolGroup"><label>Dependencies <select id="dependencies"><option value="builtin">Bundled (dependencies)</option></select></label><button id="open" title="Link the folder containing this HTML and dependencies_* folders">Link dependencies</button><button id="scanDependencies" title="Discover new dependencies_* folders">Rescan</button><button id="layoutFolder" title="Add a mod folder. Several folders can be open at once; pick one in the layout filter.">Add layout folder</button><button id="single">Open file</button><button id="reload">Reload</button><button id="reconnectWorkspace" hidden>Reconnect last session</button></div><a class="topRightLogo" href="https://lofigames.com/" target="_blank" rel="noopener noreferrer" title="Kenshi website"><img src="kenshi_logo.png" alt="Kenshi"></a></div><div class="toolbarRow canvasToolbar"><div class="toolGroup"><span class="groupLabel">Canvas</span><label><input id="canvasEdit" type="checkbox" checked>Edit canvas</label><label><input id="snapGrid" type="checkbox" checked>Snap <input id="gridPixels" type="number" min="1" max="1000" step="1" value="8" title="Grid spacing in layout pixels">px</label><button id="canvasUndo" disabled title="Undo transform (Ctrl+Z)">↶</button><button id="canvasRedo" disabled title="Redo transform (Ctrl+Y)">↷</button><label><input id="auto" type="checkbox">Auto reload (1s)</label></div><div class="toolGroup"><span class="groupLabel">Viewport</span><select id="viewportPreset" aria-label="Viewport size presets"><option value="">Size presets…</option><option value="1920x1080">1920 × 1080</option><option value="2560x1080">2560 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3440x1440">3440 × 1440</option><option value="3840x2160">3840 × 2160</option></select><label class="viewportSize">W <input id="width" type="number" value="1920" min="100" max="10000"></label><label class="viewportSize">H <input id="height" type="number" value="1080" min="100" max="10000"></label><label>Zoom <select id="zoom" title="Alt + mouse wheel over the canvas: 5 percentage points per step"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select></label></div><div class="toolGroup"><span class="groupLabel">Display</span><label><input id="outlines" type="checkbox" checked>Outlines</label><label><input id="hidden" type="checkbox">Show hidden</label></div></div></header>
+<header><div class="toolbarRow"><div class="brand"><img class="brandMark" src="kenshi_icon.ico" alt="" aria-hidden="true"><h1>Kenshi UI Editor <small>v0.2.9.6 · layout & resource workspace</small></h1></div><div class="toolGroup"><label>Dependencies <select id="dependencies"><option value="builtin">Bundled (dependencies)</option></select></label><button id="open" title="Link the folder containing this HTML and dependencies_* folders">Link dependencies</button><button id="scanDependencies" title="Discover new dependencies_* folders">Rescan</button><button id="layoutFolder" title="Add a mod folder. Several folders can be open at once; pick one in the layout filter.">Add UI folder</button><button id="single">Open file</button><button id="reload">Reload</button><button id="reconnectWorkspace" hidden>Reconnect last session</button></div><a class="topRightLogo" href="https://lofigames.com/" target="_blank" rel="noopener noreferrer" title="Kenshi website"><img src="kenshi_logo.png" alt="Kenshi"></a></div><div class="toolbarRow canvasToolbar"><div class="toolGroup"><span class="groupLabel">Canvas</span><label><input id="canvasEdit" type="checkbox" checked>Edit canvas</label><label><input id="snapGrid" type="checkbox" checked>Snap <input id="gridPixels" type="number" min="1" max="1000" step="1" value="8" title="Grid spacing in layout pixels">px</label><button id="canvasUndo" disabled title="Undo transform (Ctrl+Z)">↶</button><button id="canvasRedo" disabled title="Redo transform (Ctrl+Y)">↷</button><label><input id="auto" type="checkbox">Auto reload (1s)</label></div><div class="toolGroup"><span class="groupLabel">Viewport</span><select id="viewportPreset" aria-label="Viewport size presets"><option value="">Size presets…</option><option value="1920x1080">1920 × 1080</option><option value="2560x1080">2560 × 1080</option><option value="2560x1440">2560 × 1440</option><option value="3440x1440">3440 × 1440</option><option value="3840x2160">3840 × 2160</option></select><label class="viewportSize">W <input id="width" type="number" value="1920" min="100" max="10000"></label><label class="viewportSize">H <input id="height" type="number" value="1080" min="100" max="10000"></label><label>Zoom <select id="zoom" title="Alt + wheel: 5 percentage points per step; Alt + Ctrl + wheel: 25"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select></label></div><div class="toolGroup"><span class="groupLabel">Display</span><label><input id="outlines" type="checkbox" checked>Outlines</label><label><input id="hidden" type="checkbox">Show hidden</label><label title="Use compact move and resize handles outside the selection outline"><input id="minimalHandles" type="checkbox">Small handles</label></div></div></header>
 <div id="status" role="status">Loading bundled UI dependencies…</div>
-<div id="draftRecovery" hidden><span id="draftMessage"></span><button id="recoverDrafts">Recover drafts</button><button id="discardDrafts">Discard drafts</button></div><main id="editorWorkspace"><aside><div class="sidebarTabs"><button id="filesTab" class="active">Files</button><button id="widgetsTab">Widgets</button></div><div id="fileBrowser"><div class="sourceRow"><select id="source" style="width:100%" aria-label="Layout list filter" title="Filter the file list. Loaded document shortcuts keep this filter unchanged."><option value="opened">Opened layouts</option><option value="bundled">Bundled layouts</option><option value="all">All layouts</option></select><button id="closeFolder" class="iconButton" hidden aria-label="Remove folder" title="Remove this folder from the list (layouts already loaded stay open)">✕</button><button id="swapLayout" class="iconButton" disabled aria-label="Switch bundled and opened layout" title="Open a matching layout to enable quick switch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg></button></div><select id="recentDocuments" aria-label="Recent documents" title="Open a recent document without changing the layout list filter" style="width:100%;margin-bottom:10px"><option value="">Recent documents…</option></select><input id="search" aria-label="Filter layouts" placeholder="Filter layouts…"><div id="files"></div><p class="sidebarHint">Drop a layout file or folder to open it. Loaded documents keep their edits when you switch files. Save writes changes after review.</p></div><div id="hierarchyPanel" hidden><input id="treeSearch" aria-label="Find widgets" placeholder="Find widgets…"><div id="widgetTree"></div><p class="muted">Ctrl-click to select multiple widgets. Eye and lock controls affect the editor preview only.</p></div></aside><section id="view"><div id="wrap"><div id="stage" class="outlines"></div><div id="alignmentGuides"></div><div id="canvasSelection" hidden><button id="canvasMove" title="Drag selected widget; Shift for fine movement" aria-label="Move selected widget">✥</button><button id="canvasResize" title="Resize from bottom right; Alt locks aspect ratio; Shift for fine movement" aria-label="Resize selected widget">◢</button></div></div></section><div id="inspectorDivider" role="separator" aria-label="Resize widget inspector" aria-orientation="vertical" tabindex="0"></div><aside id="inspectorPane"><div class="inspectorHeading"><h2>Inspector</h2><span class="badge">Widget</span></div><p id="selectedWidgetName" class="selectedName" hidden></p><p id="selectionInfo" class="muted">Select a widget</p><div id="selectionEmpty" class="emptySelection">Select a widget on the canvas<span>Or use the Widgets tree to find it by name.</span></div><div id="geometryPanel" hidden><div class="sectionHead"><span class="sectionTitle">Position</span></div><div class="transformFields"><label>X<input id="transformX" aria-label="X position in pixels" type="number" step="1" disabled><span class="unit">px</span></label><label>Y<input id="transformY" aria-label="Y position in pixels" type="number" step="1" disabled><span class="unit">px</span></label></div><div class="sectionHead"><span class="sectionTitle">Size</span><label class="ratioToggle" title="Keep current aspect ratio when changing width or height; also applies to canvas resizing"><input id="aspectLock" type="checkbox">Lock ratio</label></div><div class="transformFields"><label>W<input id="transformW" aria-label="Width in pixels" type="number" min="1" max="10000" step="1" disabled><span class="unit">px</span></label><label>H<input id="transformH" aria-label="Height in pixels" type="number" min="1" max="10000" step="1" disabled><span class="unit">px</span></label></div><p class="fieldHint">Enter or leave a field to apply · Escape to reset</p><button id="applyTransform" disabled tabindex="-1">Apply coordinates</button></div><details id="alignPanel"><summary>Align / distribute selection</summary><div class="editorActions"><button data-align="left">Left</button><button data-align="centerX">Centre X</button><button data-align="right">Right</button><button data-align="top">Top</button><button data-align="centerY">Centre Y</button><button data-align="bottom">Bottom</button><button data-align="spaceH">Space horizontally</button><button data-align="spaceV">Space vertically</button></div></details><details id="comparisonPanel"><summary>Comparison / reference</summary><label><input id="originalOverlay" type="checkbox">Original layout overlay</label><br><label><input id="smartGuides" type="checkbox" checked>Alignment guides and snapping</label><div class="editorActions"><button id="loadReference">Load screenshot</button><button id="removeReference">Remove</button></div><label>Opacity <input id="referenceOpacity" type="range" min="5" max="100" value="50"></label><p id="referenceInfo" class="muted">No reference image</p></details><details id="tracePanel"><summary>Dependency trace</summary><pre id="resourceTrace">Select a widget.</pre></details><div class="sectionHead"><span class="sectionTitle">Widget XML</span><span class="muted">Ctrl + Enter to apply</span></div><pre id="inspect">Click a widget to edit its XML.</pre><textarea id="xmlEditor" aria-label="Selected widget XML" spellcheck="false" disabled placeholder="Select a widget in the preview…"></textarea><div class="editorActions"><button id="applyXml" disabled>Apply to preview</button><button id="resetXml" disabled>Reset text</button><button id="dupWidget" title="Duplicate selected widgets (Ctrl+D)">Duplicate</button><button class="dangerButton" id="delWidget" title="Delete selected widgets (Delete key)">Delete</button><button id="saveXml" disabled>Save layout</button><button id="downloadXml" disabled>Download layout</button></div><p id="editorError"></p><details id="helpPanel"><summary>Editing &amp; keyboard shortcuts</summary><p class="muted">XML includes nested widgets. position uses pixels; position_real uses fractions of the parent. Both use X Y width height. Apply updates the preview; Save writes the whole layout. Auto reload pauses while edits are unsaved.</p><div class="shortcutList"><span>Save layout</span><kbd>Ctrl S</kbd><span>Apply XML</span><kbd>Ctrl Enter</kbd><span>Undo / redo</span><kbd>Ctrl Z / Ctrl Y</kbd><span>Multiple selection</span><kbd>Ctrl click</kbd><span>Duplicate / delete</span><kbd>Ctrl D / Delete</kbd><span>Nudge / grid nudge</span><kbd>Arrows / Ctrl Arrows</kbd><span>Zoom by 5%</span><kbd>Alt wheel</kbd><span>Fine drag / lock ratio</span><kbd>Shift / Alt</kbd></div></details><p id="error"></p><details id="limitsPanel"><summary>Preview limits</summary><p class="muted">Positions, nesting, static captions, visibility, template skins, and normal-state atlas slices are previewed. Runtime content, complex controls, animations, and game code are not reproduced. Empty lists and panels may be populated only by the game. Outlines reveal otherwise invisible widgets.</p></details></aside></main><section id="infoView" hidden aria-label="Site information"><div class="infoContent"><button id="backToEditor" type="button">← Back to editor</button>
+<div id="draftRecovery" hidden><span id="draftMessage"></span><button id="recoverDrafts">Recover drafts</button><button id="discardDrafts">Discard drafts</button></div><main id="editorWorkspace"><aside><div class="sidebarTabs"><button id="filesTab" class="active">Files</button><button id="widgetsTab">Widgets</button></div><div id="fileBrowser"><div class="sourceRow"><select id="source" style="width:100%" aria-label="Layout list filter" title="Filter the file list. Loaded document shortcuts keep this filter unchanged."><option value="opened">Opened files</option><option value="bundled">Bundled files</option><option value="all">All files</option></select><button id="closeFolder" class="iconButton" hidden aria-label="Remove folder" title="Remove this folder from the list (layouts already loaded stay open)">✕</button><button id="swapLayout" class="iconButton" disabled aria-label="Switch bundled and opened layout" title="Open a matching layout to enable quick switch"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg></button></div><select id="recentDocuments" aria-label="Recent documents" title="Open a recent document without changing the layout list filter" style="width:100%;margin-bottom:10px"><option value="">Recent documents…</option></select><input id="search" aria-label="Filter UI files" placeholder="Filter UI files…"><div id="files"></div><p class="sidebarHint">Drop a .layout / .xml file or folder to open it. Loaded documents keep their edits when you switch files. Save writes changes after review.</p></div><div id="hierarchyPanel" hidden><input id="treeSearch" aria-label="Find elements" placeholder="Find elements…"><div id="widgetTree"></div><p class="muted">Ctrl-click to select multiple widgets. Eye and lock controls affect the editor preview only.</p></div></aside><section id="view"><div id="wrap"><div id="stage" class="outlines"></div><div id="alignmentGuides"></div><div id="canvasSelection" hidden><button id="canvasMove" title="Drag selected widget; Shift for fine movement" aria-label="Move selected widget">✥</button><button id="canvasResize" title="Resize from bottom right; Alt locks aspect ratio; Shift for fine movement" aria-label="Resize selected widget">◢</button></div></div></section><div id="inspectorDivider" role="separator" aria-label="Resize widget inspector" aria-orientation="vertical" tabindex="0"></div><aside id="inspectorPane"><div class="inspectorHeading"><h2>Inspector</h2><span class="badge">Widget</span></div><p id="selectedWidgetName" class="selectedName" hidden></p><p id="selectionInfo" class="muted">Select a widget</p><div id="selectionEmpty" class="emptySelection">Select a widget on the canvas<span>Or use the Widgets tree to find it by name.</span></div><div id="geometryPanel" hidden><div class="sectionHead"><span class="sectionTitle">Position</span></div><div class="transformFields"><label>X<input id="transformX" aria-label="X position in pixels" type="number" step="1" disabled><span class="unit">px</span></label><label>Y<input id="transformY" aria-label="Y position in pixels" type="number" step="1" disabled><span class="unit">px</span></label></div><div class="sectionHead"><span class="sectionTitle">Size</span><label class="ratioToggle" title="Keep current aspect ratio when changing width or height; also applies to canvas resizing"><input id="aspectLock" type="checkbox">Lock ratio</label></div><div class="transformFields"><label>W<input id="transformW" aria-label="Width in pixels" type="number" min="1" max="10000" step="1" disabled><span class="unit">px</span></label><label>H<input id="transformH" aria-label="Height in pixels" type="number" min="1" max="10000" step="1" disabled><span class="unit">px</span></label></div><p class="fieldHint">Enter or leave a field to apply · Escape to reset</p><button id="applyTransform" disabled tabindex="-1">Apply coordinates</button></div><details id="alignPanel"><summary>Align / distribute selection</summary><div class="editorActions"><button data-align="left">Left</button><button data-align="centerX">Centre X</button><button data-align="right">Right</button><button data-align="top">Top</button><button data-align="centerY">Centre Y</button><button data-align="bottom">Bottom</button><button data-align="spaceH">Space horizontally</button><button data-align="spaceV">Space vertically</button></div></details><details id="comparisonPanel"><summary>Comparison / reference</summary><label><input id="originalOverlay" type="checkbox">Original layout overlay</label><br><label><input id="smartGuides" type="checkbox" checked>Alignment guides and snapping</label><div class="editorActions"><button id="loadReference">Load screenshot</button><button id="removeReference">Remove</button></div><label>Opacity <input id="referenceOpacity" type="range" min="5" max="100" value="50"></label><p id="referenceInfo" class="muted">No reference image</p></details><details id="tracePanel"><summary>Dependency trace</summary><pre id="resourceTrace">Select a widget.</pre></details><div class="sectionHead"><span class="sectionTitle">Element XML</span><span class="muted">Ctrl + Enter to apply</span></div><pre id="inspect">Click a widget to edit its XML.</pre><textarea id="xmlEditor" aria-label="Selected widget XML" spellcheck="false" disabled placeholder="Select a widget in the preview…"></textarea><div class="editorActions"><button id="applyXml" disabled>Apply to preview</button><button id="resetXml" disabled>Reset text</button><button id="dupWidget" title="Duplicate selected widgets (Ctrl+D)">Duplicate</button><button class="dangerButton" id="delWidget" title="Delete selected widgets (Delete key)">Delete</button><button id="saveXml" disabled>Save file</button><button id="downloadXml" disabled>Download file</button></div><p id="editorError"></p><details id="helpPanel"><summary>Editing &amp; keyboard shortcuts</summary><p class="muted">XML includes nested widgets. position uses pixels; position_real uses fractions of the parent. Both use X Y width height. Apply updates the preview; Save writes the whole layout. Auto reload pauses while edits are unsaved.</p><div class="shortcutList"><span>Save layout</span><kbd>Ctrl S</kbd><span>Apply XML</span><kbd>Ctrl Enter</kbd><span>Undo / redo</span><kbd>Ctrl Z / Ctrl Y</kbd><span>Multiple selection</span><kbd>Ctrl click</kbd><span>Duplicate / delete</span><kbd>Ctrl D / Delete</kbd><span>Nudge / grid nudge</span><kbd>Arrows / Ctrl Arrows</kbd><span>Zoom by 5%</span><kbd>Alt wheel</kbd><span>Fine drag / lock ratio</span><kbd>Shift / Alt</kbd></div></details><p id="error"></p><details id="limitsPanel"><summary>Preview limits</summary><p class="muted">Positions, nesting, static captions, visibility, template skins, and normal-state atlas slices are previewed. Runtime content, complex controls, animations, and game code are not reproduced. Empty lists and panels may be populated only by the game. Outlines reveal otherwise invisible widgets.</p></details></aside></main><section id="infoView" hidden aria-label="Site information"><div class="infoContent"><button id="backToEditor" type="button">← Back to editor</button>
 <article id="legalPage" hidden aria-labelledby="legalTitle"><h2 id="legalTitle" tabindex="-1">Legal</h2><p class="infoIntro">Site operator information and disclosure.</p>
-<dl><dt>Project</dt><dd>Kenshi UI Layout Editor</dd><dt>Operator / media owner</dt><dd id="legalOperator"></dd><dt>Location</dt><dd id="legalLocation"></dd><dt>Contact email</dt><dd id="legalContact"></dd></dl>
+<dl><dt>Project</dt><dd>Kenshi UI Editor</dd><dt>Operator / media owner</dt><dd id="legalOperator"></dd><dt>Location</dt><dd id="legalLocation"></dd><dt>Contact email</dt><dd id="legalContact"></dd></dl>
 <h3>About this project</h3><p>This is a free hobby tool for previewing and editing Kenshi UI layouts. There is no charge to use the editor.</p>
 <h3>Game and third-party resources</h3><p>This is an unofficial community project, not affiliated with or endorsed by Lo-Fi Games. Kenshi, its game resources and third-party fonts remain subject to their respective owners’ rights. This notice does not grant permission to redistribute those assets.</p>
 <h3>Preview limitations</h3><p>The preview approximates the game UI. Game-generated content and runtime behavior may differ. Keep backups and check final changes in Kenshi.</p></article>
@@ -74,7 +84,7 @@ details[open]>.treeRow>.treeExpand>.treeChevron{transform:rotate(90deg);margin:0
 <h3>Privacy requests</h3><p>Where applicable, you may request access, correction, erasure, restriction or portability of your personal data and object to processing. Contact the operator using the details in Legal. Data stored only in your browser is not available to the operator through this editor.</p></article>
 </div></section>
 <footer id="appFooter"><span>© 2026 SavageBulldog</span><nav aria-label="Footer"><a id="legalLink" href="#legal">Legal</a><span class="footerDot" aria-hidden="true">·</span><a id="privacyLink" href="#privacy">Privacy Policy</a><span class="footerDot" aria-hidden="true">·</span><a id="kofiLink" href="https://ko-fi.com/I1K32AGQRV" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a></nav></footer><input id="pickFile" type="file" accept=".layout,.xml">
-<input id="referenceFile" type="file" accept="image/*" hidden><dialog id="saveSummaryDialog"><h2 id="changeSummaryTitle">Review layout changes</h2><div id="changeSummary"></div><div class="editorActions"><button id="confirmLayoutSave">Save layout</button><button id="cancelLayoutSave">Cancel</button></div></dialog><script src="dependencies/bundled-resources.js"></script>
+<input id="referenceFile" type="file" accept="image/*" hidden><dialog id="saveSummaryDialog"><h2 id="changeSummaryTitle">Review layout changes</h2><div id="changeSummary"></div><div class="editorActions"><button id="confirmLayoutSave">Save file</button><button id="cancelLayoutSave">Cancel</button></div></dialog><script src="dependencies/bundled-resources.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), nums=s=>(s||'').trim().split(/\s+/).map(Number), kids=(e,t)=>Array.from(e.children).filter(x=>x.tagName===t), props=e=>Object.fromEntries(kids(e,'Property').map(p=>[p.getAttribute('key'),p.getAttribute('value')]));
@@ -118,7 +128,7 @@ function normalizedListFilter(value){return ['opened','bundled','all'].includes(
 function setLayoutListFilter(value){layoutListFilter=normalizedListFilter(value);const record=layoutFolders.get(layoutListFilter);if(record){openedLayoutFolderId=record.id;openedLayoutFolder=record.dir}$('source').value=layoutListFilter;saveUiSettings()}
 function availableLayoutRows(){
  const rows=[],seen=new Set();
- for(const path of handles.keys()){if(!/\.layout$/i.test(path))continue;const id=documentKey(path,'opened');seen.add(id);rows.push({path,group:'opened',id,documentId:loadedDocuments.has(id)?id:null,folderKey:folderKeyOf(path),folder:folderNameOf(path)})}
+ for(const path of handles.keys()){if(!/\.(layout|xml)$/i.test(path)||builtInResources.has(path)||path.startsWith('linked/'))continue;const id=documentKey(path,'opened');seen.add(id);rows.push({path,group:'opened',id,documentId:loadedDocuments.has(id)?id:null,folderKey:folderKeyOf(path),folder:folderNameOf(path)})}
  // Opened documents remain visible even after opening another folder or revisiting history.
  for(const entry of loadedDocuments.values())if(entry.kind==='opened'&&!seen.has(entry.id)){seen.add(entry.id);rows.push({path:entry.path,group:'opened',id:entry.id,documentId:entry.id,folder:folderNameOf(entry.path)||entry.folderLabel||entry.folder?.name||'',folderKey:folderKeyOf(entry.path)})}
  for(const path of bundledLayouts.keys()){const id=documentKey(path,'bundled');rows.push({path,group:'bundled',id,documentId:loadedDocuments.has(id)?id:null})}
@@ -193,7 +203,7 @@ function allowDiscard(){return !(dirty||editorDirty)||confirm('Discard unsaved l
 function selectWidget(xml,path,rect){selectedXml=xml;selectedName=path;editorDirty=false;$('xmlEditor').disabled=false;$('xmlEditor').value=serialize(xml);$('applyXml').disabled=false;$('resetXml').disabled=false;$('inspect').textContent=path+'\nBounds in parent pixels: '+rect.map(v=>Math.round(v*100)/100).join(' ');$('editorError').textContent='';updateCanvasSelection();refreshEditorPanels()}
 function clearSelection(){selectedNodes=new Set();previewHidden=new Set();previewLocked=new Set();treeCollapsed=new Set();clearCanvasHistory();selectedXml=null;selectedName='';editorDirty=false;$('xmlEditor').value='';$('xmlEditor').disabled=true;$('applyXml').disabled=true;$('resetXml').disabled=true;$('inspect').textContent='Click a widget to edit its XML.';$('editorError').textContent='';updateCanvasSelection();refreshEditorPanels()}
 function validateWidget(root){
- if(root.tagName!=='Widget')throw Error('The editor must contain exactly one <Widget> element.');
+ if(!resourceDocument()&&root.tagName!=='Widget')throw Error('The editor must contain one supported MyGUI XML element.');
  for(const w of [root,...root.querySelectorAll('Widget')]){
   for(const key of ['position','position_real'])if(w.hasAttribute(key)){
    const raw=w.getAttribute(key).trim(),r=nums(raw);
@@ -207,7 +217,7 @@ function applyXml(){
  if(!editorDirty)return true;
  try{
   const parsed=parse($('xmlEditor').value,'Widget XML');validateWidget(parsed.documentElement);
-  const next=currentDoc.importNode(parsed.documentElement,true),previous=selectedXml,parent=previous.parentNode;
+  if(parsed.documentElement.tagName!==selectedXml.tagName)throw Error('Keep the selected element type.');validateResourceElement(parsed.documentElement);const next=currentDoc.importNode(parsed.documentElement,true),previous=selectedXml,parent=previous.parentNode;
   parent.replaceChild(next,previous);selectedXml=next;selectedNodes=new Set([next]);
   try{render(currentDoc)}catch(e){parent.replaceChild(previous,next);selectedXml=previous;render(currentDoc);throw e}
   clearCanvasHistory();editorDirty=false;dirty=serialize()!==savedXml;$('xmlEditor').value=serialize(next);$('editorError').textContent='';
@@ -222,7 +232,7 @@ async function saveXml(){
  const bound=loadedDocuments.get(currentDocumentId);let h=bound?.path===active&&bound.kind==='opened'?bound.handle:handles.get(active),saveAs=!(h&&typeof h.createWritable==='function');
  saving=true;
  try{
-  if(saveAs){if(!window.showSaveFilePicker){downloadXml();return}h=await showSaveFilePicker({suggestedName:name,types:[{description:'MyGUI layout',accept:{'application/xml':['.layout']}}]})}
+  if(saveAs){if(!window.showSaveFilePicker){downloadXml();return}h=await showSaveFilePicker({suggestedName:name,types:[{description:'MyGUI XML / layout',accept:{'application/xml':['.layout','.xml']}}]})}
   else{const diskText=await(await h.getFile()).text();if(stripUtf8Bom(diskText)!==stripUtf8Bom(loadedText))throw Error('This layout changed on disk since it was loaded. Download your edits, or Reload the disk version before saving.');}
   const writer=await h.createWritable();try{await writer.write(text);await writer.close()}catch(e){try{await writer.abort()}catch{}throw e}
   if(saveAs){active=await bindStandaloneFile(h);singleHandle=null;fallback=null;setLayoutListFilter('opened');list()}
@@ -239,7 +249,7 @@ window.addEventListener('beforeunload',e=>{saveUiSettings();if(anyUnsavedDocumen
 async function reload(force=false){if(busy||saving||profileBusy||canvasGesture)return;if(!force&&(dirty||editorDirty))return;busy=true;try{const f=singleHandle?await singleHandle.getFile():fallback||await fileAt(active);if(!f){status('UI dependencies ready — choose Open layout folder or Open layout only.');return}const text=await f.text(),hasBom=new Uint8Array(await f.slice(0,3).arrayBuffer()).join()==='239,187,191';let signature=text;for(const[p,h]of handles)if(/\.(xml|png)$/i.test(p)){const f=await h.getFile();signature+=p+f.lastModified+f.size}if(!force&&signature===lastSignature)return;const d=parse(text,f.name);d.kenshiBom=hasBom;d.kenshiFormat.bom=hasBom;if(force||signature!==lastSignature){const ready=await resources();if(ready===false)return false}cacheCurrentDocument();render(d);currentDoc=d;loadedText=text;savedXml=serialize(d);dirty=false;clearSelection();$('saveXml').disabled=false;$('downloadXml').disabled=false;lastSignature=signature;registerCurrentDocument();await rememberWorkspaceDocument();status(f.name+' · '+d.querySelectorAll('Widget').length+' widgets · '+dependencyLabel()+' · '+(bundledLayouts.has(active)?'bundled':'opened')+' · refreshed '+new Date().toLocaleTimeString()+(fallback?' · Reopen file to see disk changes in this browser.':''));return true}catch(e){error(e);status('Reload failed — fix the XML or file access and try again.');return false}finally{busy=false;updateSwapButton()}}
 $('open').onclick=linkDependencyParent;
 $('layoutFolder').onclick=async()=>{if(busy||saving||profileBusy||canvasGesture)return;try{if(!window.showDirectoryPicker)throw Error('Folder access requires Chrome or Edge.');const dir=await showDirectoryPicker({mode:'read'});const path=await loadOpenedFolder(dir,true);if(path){setLayoutListFilter(folderKeyOf(path)||'opened');await openLayoutPath(path)}}catch(e){if(e.name!=='AbortError')error(e)}};
-$('single').onclick=async()=>{if(busy||saving||profileBusy||canvasGesture)return;try{if(window.showOpenFilePicker){const [h]=await showOpenFilePicker({types:[{description:'MyGUI layout',accept:{'application/xml':['.layout','.xml']}}]});const path=await bindStandaloneFile(h);setLayoutListFilter('opened');await openLayoutPath(path)}else $('pickFile').click()}catch(e){if(e.name!=='AbortError')error(e)}};
+$('single').onclick=async()=>{if(busy||saving||profileBusy||canvasGesture)return;try{if(window.showOpenFilePicker){const [h]=await showOpenFilePicker({types:[{description:'MyGUI XML / layout',accept:{'application/xml':['.layout','.xml']}}]});const path=await bindStandaloneFile(h);setLayoutListFilter('opened');await openLayoutPath(path)}else $('pickFile').click()}catch(e){if(e.name!=='AbortError')error(e)}};
 $('pickFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const path=await bindStandaloneFile({name:f.name,fileSnapshot:f,getFile:async()=>f});setLayoutListFilter('opened');await openLayoutPath(path)};
 $('reload').onclick=()=>{if(allowDiscard())reload(true)};$('search').oninput=list;$('source').onchange=async()=>{const v=$('source').value;if(v.startsWith('doc:')){$('source').value=layoutListFilter;await activateLoadedDocument(v.slice(4))}else{setLayoutListFilter(v);const record=layoutFolders.get(v);if(record&&!record.available)try{await loadOpenedFolder(record.dir,true,record.id)}catch(e){status(record.label+' needs reconnecting: '+e.message)}list();saveUiSettings()}};$('outlines').onchange=()=>$('stage').classList.toggle('outlines',$('outlines').checked);for(const id of ['width','height','hidden'])$(id).onchange=()=>{try{if(currentDoc)render(currentDoc)}catch(e){error(e)}};$('zoom').onchange=fit;new ResizeObserver(fit).observe($('view'));setInterval(()=>{if($('auto').checked)reload()},1000);
 
@@ -270,9 +280,9 @@ async function activateDependencies(name,interactive=true){
   let linked=new Map();
   if(name!=='builtin'){await rootPermission(interactive);const dir=dependencyProfiles.get(name)||await dependencyRoot.getDirectoryHandle(name);linked=await collectFolder(dir);if(![...linked.keys()].some(p=>/\.(xml|png|ttf|otf|woff2?)$/i.test(p)))throw Error(name+' contains no supported UI dependencies.');dependencyProfiles.set(name,dir)}
   // Defaults provide missing assets; linked resources override matching definitions and texture/font names.
-  const opened=new Map([...handles].filter(([path])=>/\.layout$/i.test(path)||(path===active&&!bundledLayouts.has(active))));
+  const opened=new Map([...handles].filter(([path])=>/\.layout$/i.test(path)||(/\.xml$/i.test(path)&&!builtInResources.has(path)&&!path.startsWith('linked/'))||(path===active&&!bundledLayouts.has(active))));
   handles=new Map(builtInResources);for(const [path,h]of linked)if(!/\.layout$/i.test(path))handles.set('linked/'+path,h);for(const [path,h]of opened)handles.set(path,h);
-  const references=new Map([...linked].filter(([path])=>/\.layout$/i.test(path)).map(([path,h])=>['bundled/'+path,h]));bundledLayouts=references.size?references:new Map(builtInLayouts);activeDependency=name;
+  const references=new Map([...linked].filter(([path])=>/\.(layout|xml)$/i.test(path)).map(([path,h])=>['bundled/'+path,h]));bundledLayouts=references.size?references:new Map(builtInLayouts);activeDependency=name;
   let next=wasBundled?findSameLayout(previous.active,bundledLayouts):active;
   if(wasBundled&&!next)next=[...bundledLayouts.keys()][0]||'';
   await resources();
@@ -292,7 +302,7 @@ async function initializeBundled(){
     for(const [path,encoded]of Object.entries(window.KENSHI_BUNDLED_FILES)){
       const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
       const file=new File([bytes],path.split('/').pop(),{lastModified:0});
-      if(/\.layout$/i.test(path))bundledLayouts.set('bundled/'+path,{kind:'file',getFile:async()=>file});else handles.set(path,{kind:'file',getFile:async()=>file});
+      const handle={kind:'file',getFile:async()=>file};if(/\.(layout|xml)$/i.test(path))bundledLayouts.set('bundled/'+path,handle);if(!/\.layout$/i.test(path))handles.set(path,handle);
     }
     builtInResources=new Map(handles);builtInLayouts=new Map(bundledLayouts);updateDependencySelect();await resources();list();
     if(!images.has('Kenshi_UI.png'))throw Error('Cannot load dependencies/gfx/Kenshi_UI.png. Keep the dependencies folder beside the HTML.');
@@ -313,7 +323,7 @@ divider.ondblclick=()=>resizeInspector(440);window.addEventListener('resize',()=
 
 
 function currentCanvasZoom(){const width=Number($('width').value),rendered=$('stage').getBoundingClientRect().width;return rendered>0&&width>0?rendered/width:($('zoom').value==='fit'?1:Number($('zoom').value)||1)}
-function nextWheelZoom(current,delta){return Math.max(.05,Math.min(8,(Math.round(current*100)+(delta<0?5:-5))/100))}
+function nextWheelZoom(current,delta,step=5){return Math.max(.05,Math.min(8,(Math.round(current*100)+(delta<0?step:-step))/100))}
 function setCanvasZoom(value,clientX,clientY){
  const next=Math.max(.05,Math.min(8,value)),previous=currentCanvasZoom(),stage=$('stage'),view=$('view'),before=stage.getBoundingClientRect();
  const anchored=Number.isFinite(clientX)&&Number.isFinite(clientY),worldX=anchored?(clientX-before.left)/previous:0,worldY=anchored?(clientY-before.top)/previous:0;
@@ -322,7 +332,7 @@ function setCanvasZoom(value,clientX,clientY){
  selector.value=key;fit();
  if(anchored){const after=stage.getBoundingClientRect();view.scrollLeft+=after.left+worldX*next-clientX;view.scrollTop+=after.top+worldY*next-clientY;updateCanvasSelection()}saveUiSettings();
 }
-function altWheelZoom(e){if(!e.altKey||!e.deltaY)return;e.preventDefault();if(canvasGesture)return;setCanvasZoom(nextWheelZoom(currentCanvasZoom(),e.deltaY),e.clientX,e.clientY)}
+function altWheelZoom(e){if(!e.altKey||!e.deltaY)return;e.preventDefault();if(canvasGesture)return;setCanvasZoom(nextWheelZoom(currentCanvasZoom(),e.deltaY,e.ctrlKey?25:5),e.clientX,e.clientY)}
 $('view').addEventListener('wheel',altWheelZoom,{passive:false});
 
 function syncCanvasEditor(){const meta=canvasNodes.get(selectedXml);if(!meta)return;$('xmlEditor').value=serialize(selectedXml);editorDirty=false;$('inspect').textContent=meta.path+'\nBounds in parent pixels: '+meta.rect.map(n=>Math.round(n*100)/100).join(' ');updateCanvasSelection()}
@@ -363,7 +373,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-const uiSettingIds=['width','height','zoom','outlines','hidden','canvasEdit','snapGrid','gridPixels','auto','source','search','smartGuides','originalOverlay','referenceOpacity','aspectLock'];
+const uiSettingIds=['width','height','zoom','outlines','hidden','minimalHandles','canvasEdit','snapGrid','gridPixels','auto','source','search','smartGuides','originalOverlay','referenceOpacity','aspectLock'];
 function saveUiSettings(){if(workspaceRestoring)return;try{const data={};for(const id of uiSettingIds){const el=$(id);data[id]=el.type==='checkbox'?el.checked:el.value}data.source=layoutListFilter;data.scrollLeft=$('view').scrollLeft;data.scrollTop=$('view').scrollTop;localStorage.setItem('kenshi-workspace-ui',JSON.stringify(data))}catch{}}
 function restoreUiSettings(){let data={};try{data=JSON.parse(localStorage.getItem('kenshi-workspace-ui')||'{}')}catch{}for(const id of uiSettingIds){if(!(id in data))continue;const el=$(id);if(el.type==='checkbox')el.checked=!!data[id];else if(id==='zoom'){const value=String(data[id]);if(value==='fit')el.value=value;else if(Number(value)>=.05&&Number(value)<=8){let option=Array.from(el.options).find(o=>o.value===value);if(!option){option=document.createElement('option');option.value=value;option.textContent=Math.round(Number(value)*100)+'%';option.id='wheelZoomOption';el.append(option)}el.value=value}}else if(['width','height'].includes(id)){el.value=String(Math.max(100,Math.min(10000,Number(data[id])||(id==='width'?1920:1080))))}else if(id==='gridPixels')el.value=String(Math.max(1,Math.min(1000,Number(data[id])||8)));else if(id==='source'){const requested=String(data[id]);pendingFolderFilter=requested.startsWith('@')?requested:null;el.value=['opened','bundled','all'].includes(requested)?requested:'opened';}else el.value=String(data[id])}layoutListFilter=normalizedListFilter($('source').value);$('source').value=layoutListFilter;$('stage').classList.toggle('outlines',$('outlines').checked);fit();return data}
 function sourceKind(){return bundledLayouts.has(active)?'bundled':'opened'}
@@ -383,7 +393,7 @@ async function loadOpenedFolder(dir,interactive,preferredId=null){return queueFo
  const created=!record;
  if(!record){let remembered=null;for(const entry of [...loadedDocuments.values(),...recentDocuments])if(validFolderId(entry.folderId)&&entry.folder&&!layoutFolders.has(entry.folderId)&&await sameDirectory(entry.folder,dir)){remembered=entry;break}const id=remembered?.folderId||newFolderId();record={id,key:id,name:dir.name,label:uniqueFolderLabel(remembered?.folderLabel||dir.name,id),dir,available:false};layoutFolders.set(id,record)}
  try{
-  await ensureReadAccess(dir,interactive);const contents=await collectFolder(dir,record.id+'/'),layouts=new Map([...contents].filter(([p])=>/\.layout$/i.test(p)));if(!layouts.size)throw Error('No .layout files found in this folder.');
+  await ensureReadAccess(dir,interactive);const contents=await collectFolder(dir,record.id+'/'),layouts=new Map([...contents].filter(([p])=>/\.(layout|xml)$/i.test(p)));if(!layouts.size)throw Error('No .layout or .xml files found in this folder.');
   cacheCurrentDocument();const live=new Map([...loadedDocuments.values()].filter(e=>e.kind==='opened'&&e.path.startsWith(record.id+'/')).map(e=>[e.path,e]));
   for(const path of [...handles.keys()])if(path.startsWith(record.id+'/')&&!live.has(path)&&path!==active)handles.delete(path);
   for(const[path,h]of layouts)handles.set(path,live.get(path)?.handle||h);
@@ -402,8 +412,8 @@ for(const id of uiSettingIds){$(id).addEventListener('change',saveUiSettings);if
 let scrollSaveTimer;$('view').addEventListener('scroll',()=>{clearTimeout(scrollSaveTimer);scrollSaveTimer=setTimeout(saveUiSettings,150)});
 
 // EDITOR V0_2_FEATURES
-function widgetPath(xml,doc=currentDoc){if(!xml||!doc)return '';const parts=[];let n=xml;while(n&&n!==doc.documentElement){if(n.tagName==='Widget')parts.unshift(kids(n.parentNode,'Widget').indexOf(n));n=n.parentNode}return parts.join('.')}
-function widgetAtPath(path,doc=currentDoc){if(!doc||path==='')return null;let n=doc.documentElement;for(const part of String(path).split('.')){n=kids(n,'Widget')[Number(part)];if(!n)return null}return n}
+function widgetPath(xml,doc=currentDoc){if(!xml||!doc)return '';const parts=[];let n=xml;while(n&&n!==doc.documentElement){parts.unshift(Array.from(n.parentNode.children).indexOf(n));n=n.parentNode}return 'e:'+parts.join('.')}
+function widgetAtPath(path,doc=currentDoc){if(!doc||path==='')return null;let n=doc.documentElement;const generic=String(path).startsWith('e:');for(const part of String(path).replace(/^e:/,'').split('.')){n=(generic?Array.from(n.children):kids(n,'Widget'))[Number(part)];if(!n)return null}return n}
 function selectedWidgets(){const list=[...selectedNodes].filter(n=>currentDoc?.documentElement.contains(n));if(!list.length&&selectedXml&&currentDoc?.documentElement.contains(selectedXml))list.push(selectedXml);return list}
 function topSelectedWidgets(){const set=new Set(selectedWidgets());return [...set].filter(n=>{for(let p=n.parentNode;p&&p!==currentDoc.documentElement;p=p.parentNode)if(set.has(p))return false;return true})}
 function isWidgetLocked(xml){for(let n=xml;n&&n!==currentDoc?.documentElement;n=n.parentNode)if(previewLocked.has(n))return true;return false}
@@ -460,7 +470,7 @@ async function discardDrafts(){pendingDrafts=[];$('draftRecovery').hidden=true;t
 
 function widgetChangeSummary(baseline,edited){const collect=doc=>{const out=new Map();for(const n of doc.querySelectorAll('Widget')){const attributes=Object.fromEntries(Array.from(n.attributes).map(a=>[a.name,a.value]).sort(([a],[b])=>a.localeCompare(b))),properties=props(n);out.set(widgetPath(n,doc),{name:n.getAttribute('name')||n.getAttribute('type')||'Widget',attributes,properties})}return out},a=collect(baseline),b=collect(edited),changes=[];for(const path of new Set([...a.keys(),...b.keys()])){const old=a.get(path),next=b.get(path);if(!old||!next){changes.push({name:(next||old).name,path,lines:[old?'Widget removed':'Widget added']});continue}const lines=[];for(const[field,left,right]of [['Attribute',old.attributes,next.attributes],['Property',old.properties,next.properties]])for(const key of new Set([...Object.keys(left),...Object.keys(right)]))if(left[key]!==right[key])lines.push(field+' '+key+': '+(left[key]??'(absent)')+' → '+(right[key]??'(absent)'));if(lines.length)changes.push({name:next.name,path,lines})}return changes}
 const saveLayoutDirect=saveXml;
-saveXml=async function(){if(!currentDoc||busy||saving||profileBusy||canvasGesture||$('saveSummaryDialog').open)return;if(editorDirty&&!applyXml())return;try{const changes=widgetChangeSummary(parse(savedXml||loadedText,'Saved layout'),currentDoc),body=$('changeSummary');body.replaceChildren();$('changeSummaryTitle').textContent=(active.split('/').pop()||'Layout')+' — '+changes.length+' changed widgets';if(!changes.length){const p=document.createElement('p');p.textContent='No widget changes detected.';body.append(p)}for(const c of changes){const item=document.createElement('details');item.open=true;const heading=document.createElement('summary');heading.textContent=c.name+' ['+c.path+']';const text=document.createElement('pre');text.textContent=c.lines.join('\n');item.append(heading,text);body.append(item)}const approved=await new Promise(resolve=>{const dialog=$('saveSummaryDialog');dialog.oncancel=()=>resolve(false);$('confirmLayoutSave').onclick=()=>{dialog.close();resolve(true)};$('cancelLayoutSave').onclick=()=>{dialog.close();resolve(false)};dialog.showModal()});if(approved){await saveLayoutDirect();refreshEditorPanels();await persistDrafts()}}catch(e){error(e)}};
+saveXml=async function(){if(!currentDoc||busy||saving||profileBusy||canvasGesture||$('saveSummaryDialog').open)return;if(editorDirty&&!applyXml())return;try{const changes=widgetChangeSummary(parse(savedXml||loadedText,'Saved layout'),currentDoc),body=$('changeSummary');body.replaceChildren();$('changeSummaryTitle').textContent=(active.split('/').pop()||'Layout')+' — '+changes.length+' changed elements';if(!changes.length){const p=document.createElement('p');p.textContent='No element changes detected.';body.append(p)}for(const c of changes){const item=document.createElement('details');item.open=true;const heading=document.createElement('summary');heading.textContent=c.name+' ['+c.path+']';const text=document.createElement('pre');text.textContent=c.lines.join('\n');item.append(heading,text);body.append(item)}const approved=await new Promise(resolve=>{const dialog=$('saveSummaryDialog');dialog.oncancel=()=>resolve(false);$('confirmLayoutSave').onclick=()=>{dialog.close();resolve(true)};$('cancelLayoutSave').onclick=()=>{dialog.close();resolve(false)};dialog.showModal()});if(approved){await saveLayoutDirect();refreshEditorPanels();await persistDrafts()}}catch(e){error(e)}};
 $('saveXml').onclick=()=>saveXml();
 $('filesTab').onclick=()=>setSidebarTab('files');$('widgetsTab').onclick=()=>setSidebarTab('widgets');$('treeSearch').oninput=renderHierarchy;
 $('applyTransform').onclick=()=>applyNumericTransform();for(const id of ['transformX','transformY','transformW','transformH']){const field=$(id);field.onchange=()=>applyNumericTransform(id);field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyNumericTransform(id)}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const meta=canvasNodes.get(selectedWidgets()[0]);if(meta)field.value=String(Math.round(meta.rect[['transformX','transformY','transformW','transformH'].indexOf(id)]*1000)/1000);$('editorError').textContent='';}};}
@@ -492,7 +502,7 @@ function endCanvasGesture(e,cancel=false){const g=canvasGesture;if(!g||(e&&e.poi
 function canvasHistory(redo=false){if(canvasGesture||busy||saving||profileBusy||!currentDoc||$('saveSummaryDialog').open)return;if(editorDirty&&!confirm('Discard unapplied XML text before undoing the transform?'))return;const from=redo?canvasRedo:canvasUndo,to=redo?canvasUndo:canvasRedo,entry=from.pop();if(!entry)return;const changes=entry.changes||[entry];if(changes.some(c=>!currentDoc.documentElement.contains(c.xml))){clearCanvasHistory();return}for(const c of changes){const value=redo?c.after:c.before;if(value===null)c.xml.removeAttribute(c.attribute);else c.xml.setAttribute(c.attribute,value)}to.push(entry);selectedNodes=new Set(changes.map(c=>c.xml));selectedXml=changes[0].xml;editorDirty=false;dirty=serialize()!==savedXml;render(currentDoc);syncCanvasEditor();updateCanvasHistoryButtons();scheduleDraftSave();status((redo?'Redid':'Undid')+' '+(entry.label||'canvas edit')+(dirty?' · unsaved changes':''))}
 
 
-// ---- v0.2.9.5 additions: throttled drag rendering, drag-and-drop opening ----
+// ---- v0.2.9.6 additions: throttled drag rendering, drag-and-drop opening ----
 let dragRaf=0,dragGuides=null;
 function scheduleDragRender(guides){dragGuides=guides;if(dragRaf)return;dragRaf=requestAnimationFrame(()=>{dragRaf=0;if(!canvasGesture||!currentDoc)return;try{render(currentDoc);syncCanvasEditor();drawAlignmentGuides(dragGuides)}catch(err){endCanvasGesture(null,true);error(err)}})}
 addEventListener('dragover',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))e.preventDefault()});
@@ -506,7 +516,7 @@ addEventListener('drop',e=>{
 });
 
 
-// ---- v0.2.9.5 additions: widget delete/duplicate with structural undo, draft-failure warning ----
+// ---- v0.2.9.6 additions: widget delete/duplicate with structural undo, draft-failure warning ----
 const draftState={ls:true,idb:true};
 function updateDraftWarn(){let el=$('draftWarn');if(!el){el=document.createElement('div');el.id='draftWarn';el.style.cssText='position:fixed;right:12px;bottom:12px;z-index:50;max-width:340px;padding:8px 12px;background:#5a2a1e;color:#ffd9cf;border:1px solid #c0583d;border-radius:4px;font-size:12px';el.textContent='Draft backup failed (browser storage full or blocked). Save your layout to avoid losing edits.';document.body.append(el)}el.hidden=draftState.ls||draftState.idb}
 function applyStruct(s,undo){
@@ -554,7 +564,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-// ---- v0.2.9.5 additions: several layout folders open at once ----
+// ---- v0.2.9.6 additions: several layout folders open at once ----
 function folderKeyOf(path){const id=String(path||'').split('/')[0];return layoutFolders.has(id)?id:''}
 function folderNameOf(path){const record=layoutFolders.get(folderKeyOf(path));if(record)return record.label;const cached=[...loadedDocuments.values()].find(e=>e.path===path);return cached?.folderLabel||cached?.folder?.name||''}
 function syncFolderOptions(){const select=$('source');let group=$('folderFilterOptions');if(!group){group=document.createElement('optgroup');group.id='folderFilterOptions';group.label='Layout folders';select.insertBefore(group,$('loadedDocumentOptions')||null)}group.replaceChildren();for(const[id,record]of layoutFolders){const option=document.createElement('option');option.value=id;option.textContent='📁 '+record.label+(record.available?'':' · reconnect');group.append(option)}if(layoutListFilter.startsWith('@')&&!layoutFolders.has(layoutListFilter))layoutListFilter='opened';$('closeFolder').hidden=!layoutFolders.has(layoutListFilter);$('closeFolder').disabled=folderOperations>0}
@@ -595,6 +605,181 @@ for(const [id,page]of [['legalLink','legal'],['privacyLink','privacy'],['privacy
 window.addEventListener('popstate',()=>showInfoView((window.location?.hash||'').slice(1)));
 window.addEventListener('hashchange',()=>showInfoView((window.location?.hash||'').slice(1)));
 initializeSiteInfo();if(['#legal','#privacy'].includes(window.location?.hash))showInfoView(window.location.hash.slice(1));
+
+// Resource elements share the layout canvas, transforms, history and file lifecycle.
+function resourceDocument(doc=currentDoc){return !!doc&&kids(doc.documentElement,'Resource').length>0}
+function owningResource(node){for(let n=node;n?.nodeType===1;n=n.parentElement)if(n.tagName==='Resource')return n;return null}
+function validateResourceElement(node){
+ for(const n of [node,...node.querySelectorAll('*')]){
+  for(const key of ['offset','size'])if(n.hasAttribute(key)){
+   const r=nums(n.getAttribute(key)),count=key==='size'?2:4;
+   if(r.length!==count||r.some(v=>!Number.isFinite(v))||r.slice(-2).some(v=>v<0))throw Error(key+' requires '+count+' finite numbers and nonnegative dimensions.');
+  }
+ }
+}
+const layoutCoordinateAttribute=coordinateAttribute,layoutWriteCanvasRect=writeCanvasRect;
+coordinateAttribute=function(xml){return ['BasisSkin','State'].includes(xml.tagName)?'offset':layoutCoordinateAttribute(xml)};
+writeCanvasRect=function(xml,rect,pw,ph){
+ if(!['BasisSkin','State'].includes(xml.tagName))return layoutWriteCanvasRect(xml,rect,pw,ph);
+ const r=rect.map(Math.round);if(r.some(v=>!Number.isFinite(v))||r[2]<1||r[3]<1)throw Error('Use finite coordinates and positive dimensions.');
+ xml.setAttribute('offset',r.join(' '));return 'offset';
+};
+// Reapply open resource edits after dependency loading, including when returning to layouts.
+function overlayOpenResources(doc){
+ const docs=[...loadedDocuments.values()].filter(e=>e.doc&&resourceDocument(e.doc)&&(e.dirty||e.doc===doc)).map(e=>e.doc);
+ if(resourceDocument(doc))docs.push(doc);
+ for(const d of docs)for(const r of kids(d.documentElement,'Resource')){
+  const type=r.getAttribute('type'),name=r.getAttribute('name');
+  if(type==='ResourceSkin')skins.set(name,r);else if(type==='ResourceLayout')templates.set(name,r);else if(type==='ResourceTrueTypeFont')fontDefs.set(name,props(r));
+ }
+}
+const layoutRender=render;
+render=function(doc){
+ overlayOpenResources(doc);
+ document.body.classList.toggle('resourceDocument',resourceDocument(doc));
+ if(!resourceDocument(doc))return layoutRender(doc);
+ canvasNodes=new Map();canvasElements=new WeakMap();warnings.clear();const stage=$('stage');stage.replaceChildren();
+ const selected=selectedXml?.ownerDocument===doc?selectedXml:null;
+ const resource=owningResource(selected)||kids(doc.documentElement,'Resource')[0];
+ let w=Number($('width').value),h=Number($('height').value);
+ const addRegion=(xml,rect,parent=stage)=>{
+  if(rect.length!==4||rect.some(v=>!Number.isFinite(v))||previewHidden.has(xml))return null;
+  const el=document.createElement('div');el.className='widget';el.style.cssText=`left:${rect[0]}px;top:${rect[1]}px;width:${Math.max(1,rect[2])}px;height:${Math.max(1,rect[3])}px;outline:1px solid #d9b67788`;
+  el.classList.toggle('selected',selectedNodes.has(xml)||xml===selected);parent.append(el);
+  const path=resource.getAttribute('name')+'/'+xml.tagName+' '+(xml.getAttribute('name')||kids(xml.parentNode,xml.tagName).indexOf(xml));
+  const meta={xml,el,path,rect:[...rect],parentWidth:w,parentHeight:h,childWidth:rect[2],childHeight:rect[3]};canvasNodes.set(xml,meta);canvasElements.set(el,meta);el.title=path;el.onclick=e=>e.stopPropagation();return el;
+ };
+ if(resource?.getAttribute('type')==='ResourceSkin'){
+  const img=images.get(resource.getAttribute('texture')),size=nums(resource.getAttribute('size'));
+  if(selected?.tagName==='State'){
+   // Source rectangles are edited on the existing canvas, using its normal handles.
+   if(img){w=Math.max(w,img.naturalWidth);h=Math.max(h,img.naturalHeight);const background=document.createElement('img');background.src=img.src;background.style.cssText='position:absolute;left:0;top:0;pointer-events:none';stage.append(background)}
+   for(const b of kids(resource,'BasisSkin'))for(const state of kids(b,'State'))if(state.getAttribute('name')===selected.getAttribute('name'))addRegion(state,nums(state.getAttribute('offset')));
+  }else{
+   for(const basis of kids(resource,'BasisSkin')){
+    const r=nums(basis.getAttribute('offset')),el=addRegion(basis,r);if(!el)continue;
+    const state=kids(basis,'State').find(n=>n.getAttribute('name')==='normal')||kids(basis,'State')[0],src=nums(state?.getAttribute('offset'));
+    if(img&&src.length===4&&src[2]>0&&src[3]>0&&/SubSkin|TileRect|MainSkin/.test(basis.getAttribute('type')||'')){
+     const c=document.createElement('canvas');c.width=Math.max(1,r[2]);c.height=Math.max(1,r[3]);el.append(c);c.getContext('2d').drawImage(img,...src,0,0,r[2],r[3]);
+    }
+   }
+   if(size.length===2){const outline=document.createElement('div');outline.style.cssText=`position:absolute;left:0;top:0;width:${size[0]}px;height:${size[1]}px;border:1px dashed #7bffff;pointer-events:none`;stage.append(outline)}
+  }
+  if(!img)warnings.add('Texture unavailable: '+resource.getAttribute('texture')+'. Link the matching dependencies folder.');
+ }else if(resource?.getAttribute('type')==='ResourceLayout'){
+  for(const [i,node]of kids(resource,'Widget').entries())renderWidget(node,stage,w,h,resource.getAttribute('name')+'/'+(node.getAttribute('name')||i));
+ }else{
+  const text=document.createElement('p');text.style.cssText='padding:24px;color:#d9dfe6';text.textContent=(resource?.getAttribute('name')||'XML resource')+' — select an element in the hierarchy to edit its XML. This resource has no widget geometry.';stage.append(text);
+ }
+ stage.style.width=w+'px';stage.style.height=h+'px';stage.dataset.resourceWidth=w;stage.dataset.resourceHeight=h;
+ fit();$('error').textContent=[...resourceDiagnostics,...warnings].join('\n');refreshEditorPanels();
+};
+const layoutFit=fit;
+fit=function(){
+ if(!document.body.classList.contains('resourceDocument'))return layoutFit();
+ const stage=$('stage'),w=Number(stage.dataset.resourceWidth)||Number($('width').value),h=Number(stage.dataset.resourceHeight)||Number($('height').value);
+ const z=$('zoom').value==='fit'?Math.max(.05,Math.min(($('view').clientWidth-40)/w,($('view').clientHeight-40)/h)):Number($('zoom').value);
+ stage.style.transform=`scale(${z})`;$('wrap').style.width=w*z+'px';$('wrap').style.height=h*z+'px';updateCanvasSelection();
+};
+const layoutZoom=currentCanvasZoom;
+currentCanvasZoom=function(){return resourceDocument()?($('stage').getBoundingClientRect().width/(parseFloat($('stage').style.width)||1)):layoutZoom()};
+const layoutChooseWidget=chooseWidget;
+chooseWidget=function(xml,additive=false,preserveGroup=false){
+ if(resourceDocument()&&!canvasGesture){
+  if(editorDirty&&!confirm('Discard unapplied XML text before changing selection?'))return false;
+  editorDirty=false;
+  // Switch the resource shown on the same canvas before using the shared selection logic.
+  const previous=selectedXml;selectedXml=xml;render(currentDoc);selectedXml=previous;
+ }
+ return layoutChooseWidget(xml,additive,preserveGroup);
+};
+const layoutReload=reload;
+reload=async function(force=false){const ok=await layoutReload(force);if(ok&&resourceDocument()){
+ chooseWidget(kids(currentDoc.documentElement,'Resource')[0]);setSidebarTab('widgets');
+ }return ok};
+const layoutHierarchy=renderHierarchy;
+renderHierarchy=function(){
+ if(!resourceDocument())return layoutHierarchy();if(canvasGesture)return;
+ const tree=$('widgetTree');tree.replaceChildren();const term=$('treeSearch').value.toLowerCase();
+ function add(xml,parent){
+  const label=xml.tagName+' · '+(xml.getAttribute('name')||xml.getAttribute('key')||xml.getAttribute('type')||'');
+  if(term&&![xml,...xml.querySelectorAll('*')].some(n=>(n.tagName+' '+[...n.attributes].map(a=>a.value).join(' ')).toLowerCase().includes(term)))return;
+  const branch=document.createElement('details');branch.open=!!term||(!treeCollapsed.has(xml)&&(xml.tagName!=='Resource'||owningResource(selectedXml)===xml));
+  const row=document.createElement('summary');row.className='treeRow';row.classList.toggle('treeSelected',selectedNodes.has(xml));
+  const expand=document.createElement('button');expand.className='treeIcon';expand.textContent=xml.children.length?'▸':'·';expand.onclick=e=>{e.preventDefault();e.stopPropagation();branch.open=!branch.open;if(branch.open)treeCollapsed.delete(xml);else treeCollapsed.add(xml)};
+  const name=document.createElement('span');name.className='treeName';name.textContent=label;row.append(expand,name);row.onclick=e=>{e.preventDefault();if(!e.target.closest('button'))chooseWidget(xml,e.ctrlKey||e.metaKey)};
+  branch.append(row);for(const n of xml.children)add(n,branch);parent.append(branch);
+ }
+ for(const r of kids(currentDoc.documentElement,'Resource'))add(r,tree);
+};
+const layoutSyncTransform=syncTransformFields;
+syncTransformFields=function(){
+ layoutSyncTransform();if(!resourceDocument())return;
+ const n=selectedXml;
+ $('selectedWidgetName').hidden=!n;$('selectionEmpty').hidden=!!n;
+ if(n)$('selectedWidgetName').textContent=n.getAttribute('name')||n.getAttribute('key')||n.tagName;
+ $('selectionInfo').textContent=n?.tagName==='State'?'Texture source · X Y width height in atlas pixels':n?.tagName==='BasisSkin'?'Assembled skin · X Y width height (independent of texture source)':n?.tagName==='Widget'?'Template widget · layout coordinates':'Select a Resource, BasisSkin, State or template Widget in the hierarchy.';
+ for(const id of ['dupWidget','delWidget'])$(id).disabled=!n||editorDirty;
+};
+const layoutDelete=deleteSelection,layoutDuplicate=duplicateSelection;
+deleteSelection=function(){return layoutDelete()};
+duplicateSelection=function(){
+ if(!resourceDocument())return layoutDuplicate();if(!structGuard())return;
+ const nodes=topSelectedWidgets(),structs=[],clones=[];
+ for(const n of nodes){
+  const clone=n.cloneNode(true),base=clone.getAttribute('name');
+  if(base){const used=new Set(kids(n.parentNode,n.tagName).map(x=>x.getAttribute('name')));let name=base+'_copy',i=2;while(used.has(name))name=base+'_copy'+i++;clone.setAttribute('name',name)}
+  const meta=canvasNodes.get(n);if(meta)writeCanvasRect(clone,[meta.rect[0]+10,meta.rect[1]+10,meta.rect[2],meta.rect[3]],meta.parentWidth,meta.parentHeight);
+  const s={kind:'add',parent:n.parentNode,node:clone,ws:currentDoc.createTextNode('\n'),next:n.nextSibling};applyStruct(s,false);structs.push(s);clones.push(clone);
+ }
+ if(!structs.length)return;canvasUndo.push({structs,label:'Duplicate XML elements'});canvasRedo=[];selectedNodes=new Set(clones);selectedXml=clones[0];afterStruct('Duplicated XML elements');
+};
+$('dupWidget').onclick=()=>duplicateSelection();$('delWidget').onclick=()=>deleteSelection();
+const layoutSummary=widgetChangeSummary;
+widgetChangeSummary=function(baseline,edited){
+ if(!resourceDocument(edited))return layoutSummary(baseline,edited);
+ const a=kids(baseline.documentElement,'Resource'),b=kids(edited.documentElement,'Resource'),changes=[];
+ for(let i=0;i<Math.max(a.length,b.length);i++)if(serialize(a[i]||baseline.documentElement)!==serialize(b[i]||edited.documentElement))changes.push({name:(b[i]||a[i]).getAttribute('name')||'Resource',path:String(i),lines:['Before:',a[i]?serialize(a[i]):'(absent)','After:',b[i]?serialize(b[i]):'(removed)']});
+ return changes;
+};
+// Generic element paths preserve XML selections in recoverable drafts.
+$('widgetsTab').textContent='Hierarchy';$('widgetsTab').onclick=()=>setSidebarTab('widgets');$('treeSearch').oninput=()=>renderHierarchy();
+$('xmlEditor').setAttribute('aria-label','Selected MyGUI element XML');
+// Leave half a viewport of scrollable dotted space on every side, so even
+// elements on a canvas edge can be brought into the middle of the view.
+const fitWithCanvasGutter=fit;
+fit=function(){
+ const view=$('view');
+ view.style.padding=Math.max(80,Math.round(view.clientHeight/2))+'px '+Math.max(80,Math.round(view.clientWidth/2))+'px';
+ return fitWithCanvasGutter();
+};
+fit();
+// Capture Alt + left-drag before widget gestures, including outside handles.
+let canvasPan=null;
+const panView=$('view');
+panView.addEventListener('pointerdown',e=>{
+ if(!e.altKey||e.button!==0||canvasGesture||canvasPan)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ canvasPan={id:e.pointerId,x:e.clientX,y:e.clientY,left:panView.scrollLeft,top:panView.scrollTop};
+ panView.setPointerCapture(e.pointerId);panView.classList.add('handPanning');
+},true);
+panView.addEventListener('pointermove',e=>{
+ if(!canvasPan||canvasPan.id!==e.pointerId)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ panView.scrollLeft=canvasPan.left+canvasPan.x-e.clientX;
+ panView.scrollTop=canvasPan.top+canvasPan.y-e.clientY;
+ updateCanvasSelection();
+},true);
+function finishCanvasPan(e){
+ if(!canvasPan||canvasPan.id!==e.pointerId)return;
+ e.stopImmediatePropagation();const id=canvasPan.id;canvasPan=null;
+ panView.classList.remove('handPanning');
+ if(panView.hasPointerCapture(id))panView.releasePointerCapture(id);
+ saveUiSettings();
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])panView.addEventListener(event,finishCanvasPan,true);
+panView.addEventListener('click',e=>{if(e.altKey){e.preventDefault();e.stopImmediatePropagation()}},true);
+$('helpPanel').insertAdjacentHTML('beforeend','<p class="muted">Alt + left-drag pans the canvas. Alt + wheel zooms by 5 percentage points; Alt + Ctrl + wheel zooms faster, by 25 percentage points.</p>');
 
 initializeBundled().then(()=>restoreWorkspace(false)).then(checkDraftRecovery);
 </script></html>
