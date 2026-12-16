@@ -2,9 +2,11 @@
 
 ## Description
 
-A browser editor for Kenshi UI modders. Preview `.layout` files, move and resize widgets on a live canvas, or edit their XML without launching the game.
+A browser editor for Kenshi UI modders. Preview `.layout` and `.xml` files, move and resize widgets on a live canvas, or edit their XML without launching the game.
 
 **Editor version:** 0.2.9.6
+
+Permalink to the web editor: http://sbdg-0.github.io/crispy_kenshi_layout_editor/
 
 ## Features
 
