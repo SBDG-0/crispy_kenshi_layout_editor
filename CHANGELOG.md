@@ -1,5 +1,11 @@
 # Changelog
 
+- Move **Original layout overlay** and **Alignment guides and snapping** into a permanently visible group directly above **Element XML**, outside Comparison/reference and Dependency trace.
+- Add **↶ View** reset controls to both canvases: choose **Fit** zoom and center the full canvas/texture. Atlas Fit accounts for both width and height.
+- Shorten the jump controls to an icon plus **Selection** or **Region**, with descriptive tooltips and accessible labels.
+- Restore the original inspector order: **Align / distribute selection**, **Comparison / reference**, **Dependency trace**, then the **Element XML** editor and actions. Keep the new view controls.
+- Verified both View buttons in Chrome after zooming and jumping to a selection: each returns its zoom selector to Fit, centers the full canvas, and keeps it within the visible area. Static validation and JavaScript syntax checks also passed.
+
 ## 0.2.9.6 — 2026-12-14
 
 - Add **Center selection** for the preview and **Center region** for the atlas, keeping the current zoom. Restore a hidden canvas when centering it.
